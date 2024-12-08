@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} — Prithu Nagar{% endblock %}
+
+{% block content %}
+<article class="section post">
+    <p class="post-meta">{{ post.created_at|timeago }} · {{ post.content|reading_time }} min read</p>
+    <h1 class="post-title">{{ post.title }}</h1>
+    <div class="post-body">
+        {{ post.content|paragraphs }}
+    </div>
+    <p class="post-back"><a href="{{ url_for('pages.blog') }}">&larr; All posts</a></p>
+</article>
+{% endblock %}

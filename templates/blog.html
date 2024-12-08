@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Blog — Prithu Nagar{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h2 class="section-title">Blog</h2>
+    <p class="section-sub">
+        Write-ups on what I build. Posts are rows in a SQLite database (Flask-SQLAlchemy),
+        seeded on first boot — you can also read them at
+        <code>/api/posts</code>.
+    </p>
+
+    {% if posts %}
+    <div class="blog-grid">
+        {% for p in posts %}
+        <article class="blog-item reveal">
+            <h3><a href="{{ url_for('pages.post', slug=p.slug) }}">{{ p.title }}</a></h3>
+            <p>{{ p.created_at|timeago }} · {{ p.content|reading_time }} min read</p>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="form-note">No posts yet — the database is empty on this instance.</p>
+    {% endif %}
+</section>
+{% endblock %}

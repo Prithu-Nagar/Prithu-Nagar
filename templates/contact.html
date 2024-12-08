@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Contact — Prithu Nagar{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h2 class="section-title">Contact Me</h2>
+    <p class="section-sub">
+        Collaboration, a project idea, or a question about any of the work here.
+        Messages are written straight into this site's database — no email service, no third parties.
+    </p>
+
+    <form class="contact-form reveal" method="post" novalidate>
+        <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" value="{{ request.form.get('name', '') }}">
+        </div>
+        <div class="field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" autocomplete="email" value="{{ request.form.get('email', '') }}">
+        </div>
+        <div class="field">
+            <label for="phone">Phone / mobile <span class="opt">(optional)</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" value="{{ request.form.get('phone', '') }}">
+        </div>
+        <div class="field">
+            <label for="enquiry">Message</label>
+            <textarea id="enquiry" name="enquiry">{{ request.form.get('enquiry', '') }}</textarea>
+        </div>
+        <label class="field-check">
+            <input type="checkbox" id="project" name="project" {% if 'project' in request.form %}checked{% endif %}>
+            This is about a project with me
+        </label>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
+
+    <p class="form-note">
+        {{ total }} message{{ 's' if total != 1 else '' }} in the inbox so far.
+        Everything is stored in this app's SQLite database — there is no mailing list and
+        no analytics. I reply to the email you provide.
+    </p>
+</section>
+{% endblock %}

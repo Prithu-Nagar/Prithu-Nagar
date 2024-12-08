@@ -1,0 +1,72 @@
+{% macro project_card(p, compact=false) %}
+<article class="project-card reveal">
+    <div class="project-head">
+        <div class="project-icon" aria-hidden="true">{{ p.emoji }}</div>
+        <div>
+            <h3 class="project-name">{{ p.name }}</h3>
+            {% if p.public %}
+                <span class="badge badge-public">Public repo</span>
+            {% else %}
+                <span class="badge badge-private">Private repo</span>
+            {% endif %}
+            {% if p.live %}<span class="badge badge-live">Live</span>{% endif %}
+            {% if p.badge %}<span class="badge {{ p.badge_class or 'badge-neutral' }}">{{ p.badge }}</span>{% endif %}
+        </div>
+    </div>
+
+    <p class="project-tagline">{{ p.tagline }}</p>
+    {% if not compact %}<p class="project-desc">{{ p.description }}</p>{% endif %}
+
+    {% if not compact %}
+    <ul class="feature-list">
+        {% for f in p.features %}<li>{{ f }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if p.sub_projects and not compact %}
+    <div class="subprojects">
+        <div class="subprojects-label">{{ p.sub_label or 'Inside the roadmap —' }} {{ p.sub_projects|length }}{{ p.sub_suffix or ' scoped projects:' }}</div>
+        <div class="subprojects-grid">
+            {% for sp in p.sub_projects %}
+            <div class="subproject">
+                <strong>{{ sp.name }}</strong>
+                <span>{{ sp.tech }}</span>
+                {% if sp.detail %}<span class="subproject-detail">{{ sp.detail }}</span>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="chips">
+        {% for t in p.stack %}<span class="chip">{{ t }}</span>{% endfor %}
+    </div>
+    {% if p.status %}<p class="project-status">{{ p.status }}</p>{% endif %}
+
+    <div class="card-links">
+        <a class="card-link" href="{{ p.repo }}" target="_blank" rel="noopener">
+            {{ p.link_label or ('View code' if not p.public else 'View roadmap') }} ↗
+        </a>
+        {% if p.repo_2 %}
+        <a class="card-link" href="{{ p.repo_2 }}" target="_blank" rel="noopener">
+            {{ p.link_label_2 or 'Second e-portfolio' }} ↗
+        </a>
+        {% endif %}
+        {% if p.live %}
+        <a class="card-link card-link-live" href="{{ p.live }}" target="_blank" rel="noopener">
+            Live demo ↗
+        </a>
+        {% endif %}
+        {% if p.live_healthy %}
+        <span class="status" data-healthz="{{ p.live_healthy }}">
+            <span class="status-dot"></span>
+            <span class="status-text">checking service…</span>
+        </span>
+        {% endif %}
+        {% if p.ci_badge %}
+        <img class="ci-badge" src="{{ p.ci_badge }}" alt="CI workflow status" loading="lazy">
+        {% endif %}
+    </div>
+    {% if p.note %}<p class="private-note">{{ p.note }}</p>{% endif %}
+</article>
+{% endmacro %}

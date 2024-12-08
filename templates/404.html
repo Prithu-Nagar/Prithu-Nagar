@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}404 — Prithu Nagar{% endblock %}
+
+{% block content %}
+<main class="notfound">
+    <div class="big">404</div>
+    <h2 class="section-title" style="text-align:center">Page not found</h2>
+    <p>That route doesn't exist. The API returns JSON for unknown <code>/api/*</code> paths too.</p>
+    <a class="btn btn-primary" href="{{ url_for('pages.index') }}">Back to home</a>
+</main>
+{% endblock %}

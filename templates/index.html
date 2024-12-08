@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% from "macros.html" import project_card %}
+
+{% block title %}Prithu Nagar — Python Backend Developer{% endblock %}
+
+{% block content %}
+<!-- ===== Hero ===== -->
+<section class="hero">
+    <div class="reveal">
+        <p class="hero-eyebrow">Hi, I am</p>
+        <h1>Prithu Nagar</h1>
+        <p class="hero-sub">Python Backend Developer &amp; Web Designer</p>
+        <p class="hero-about">
+            CSE graduate (GL Bajaj, Varanasi). I build and deploy Python backends —
+            Flask services on Render, local-first voice AI, and I keep a public
+            day-by-day roadmap from DSA to GenAI.
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="{{ url_for('static', filename='Prithu_Nagar-Resume.pdf') }}" target="_blank" rel="noopener">Download CV</a>
+            <a class="btn" href="{{ url_for('pages.contact') }}">Contact Me</a>
+            <a class="btn btn-ghost" href="{{ url_for('pages.projects_page') }}">See Projects ↓</a>
+        </div>
+    </div>
+    <div class="hero-pic reveal">
+        <img src="{{ url_for('static', filename='prithu.jpeg') }}" alt="Portrait of Prithu Nagar">
+    </div>
+</section>
+
+<!-- ===== Stats strip ===== -->
+<section class="stats reveal container">
+    <div class="stat"><span class="stat-num" data-count="{{ stats.projects }}">0</span><span class="stat-label">Projects shipped</span></div>
+    <div class="stat"><span class="stat-num" data-count="{{ stats.posts }}">0</span><span class="stat-label">Blog posts</span></div>
+    <div class="stat"><span class="stat-num" data-count="{{ stats.messages }}">0</span><span class="stat-label">Messages in inbox</span></div>
+    <div class="stat"><span class="stat-num" data-count="{{ stats.live_deployments }}">0</span><span class="stat-label">Live deploys</span></div>
+</section>
+
+<!-- ===== About ===== -->
+<section class="section reveal" id="about">
+    <h2 class="section-title">About Me</h2>
+    <ul class="about-list">
+        <li>Creative thinker, comfortable building software from data structures up to deployed services.</li>
+        <li>Ships Flask web services end-to-end — gunicorn, Procfile, health checks, Render.</li>
+        <li>Works across the stack I actually use: Python, SQL, Flask/Django/FastAPI, AWS.</li>
+        <li>Keeps a public day-by-day learning log so progress is verifiable, not just claimed.</li>
+    </ul>
+    <p class="about-connect">Find me on
+        <a href="{{ github }}" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="{{ linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+</section>
+
+<!-- ===== Skills ===== -->
+<section class="section reveal" id="skills">
+    <h2 class="section-title">My Skills</h2>
+    <div class="skills">
+        {% for s, pct in [("Python", 90), ("Flask", 85), ("SQL", 80), ("AWS", 80), ("HTML/CSS", 80), ("JavaScript", 50), ("C", 65), ("Java", 50)] %}
+        <div class="skill">
+            <div class="skill-top"><span>{{ s }}</span><span class="pct">{{ pct }}%</span></div>
+            <meter value="{{ pct }}" min="0" max="100">{{ pct }}%</meter>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ===== Projects ===== -->
+<section class="section reveal" id="projects">
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-sub">
+        The repos live on <a href="{{ github }}" target="_blank" rel="noopener">GitHub</a> — two are private and the cards say so; the arcade is
+        <a href="https://python-arcade-games.onrender.com/" target="_blank" rel="noopener">live right now</a>.
+        The IIIT-Hyderabad entry links to the public learner e-portfolios.
+    </p>
+    <div class="projects-grid">
+        {% for p in projects %}
+            {{ project_card(p, compact=true) }}
+        {% endfor %}
+    </div>
+    <a class="section-link" href="{{ url_for('pages.projects_page') }}">Full project details →</a>
+</section>
+
+<!-- ===== Latest writing ===== -->
+{% if posts %}
+<section class="section reveal" id="writing">
+    <h2 class="section-title">Latest Writing</h2>
+    <p class="section-sub">Blog posts live in the database — this list is a fresh query, not a template copy.</p>
+    <div class="blog-grid">
+        {% for p in posts %}
+        <article class="blog-item">
+            <h3><a href="{{ url_for('pages.post', slug=p.slug) }}">{{ p.title }}</a></h3>
+            <p>{{ p.created_at|timeago }} · {{ p.content|reading_time }} min read</p>
+        </article>
+        {% endfor %}
+    </div>
+    <a class="section-link" href="{{ url_for('pages.blog') }}">All posts →</a>
+</section>
+{% endif %}
+{% endblock %}

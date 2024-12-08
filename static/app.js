@@ -1,0 +1,95 @@
+/* Portfolio front-end: theme, scroll reveal, stat counters, live service status.
+   Vanilla JS, no dependencies. */
+
+/* ---------- Theme ---------- */
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+
+  function icon(theme) {
+    var s = btn.querySelector('span');
+    if (s) s.textContent = theme === 'dark' ? '☀️' : '🌙';
+  }
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    localStorage.setItem('pn-theme', theme);
+    icon(theme);
+  }
+
+  btn.addEventListener('click', function () {
+    apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+  icon(root.getAttribute('data-theme') || 'dark');
+})();
+
+/* ---------- Scroll reveal ---------- */
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!els.length) return;
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+
+/* ---------- Animated stat counters ---------- */
+(function () {
+  var nums = document.querySelectorAll('.stat-num[data-count]');
+  if (!nums.length) return;
+
+  function animate(el) {
+    var target = parseInt(el.dataset.count, 10) || 0;
+    if (!('requestAnimationFrame' in window)) { el.textContent = target; return; }
+    var start = null, dur = 900;
+    function step(ts) {
+      if (!start) start = ts;
+      var t = Math.min(1, (ts - start) / dur);
+      el.textContent = Math.round(target * t);
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    nums.forEach(animate);
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { animate(e.target); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.4 });
+  nums.forEach(function (n) { io.observe(n); });
+})();
+
+/* ---------- Live service status dot (arcade on Render) ---------- */
+(function () {
+  var markers = document.querySelectorAll('[data-healthz]');
+  if (!markers.length) return;
+
+  markers.forEach(function (marker) {
+    var url = marker.dataset.healthz;
+    var dot = marker.querySelector('.status-dot');
+    var text = marker.querySelector('.status-text');
+    fetch(url, { mode: 'no-cors' })
+      .then(function () {
+        dot && dot.classList.add('ok');
+        text && (text.textContent = 'live on Render');
+      })
+      .catch(function () {
+        dot && dot.classList.add('down');
+        text && (text.textContent = 'render down (cold start?)');
+      });
+  });
+})();

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "macros.html" import project_card %}
+
+{% block title %}Projects — Prithu Nagar{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h2 class="section-title">Projects</h2>
+    <p class="section-sub">
+        Three projects I build and keep shipping, all under
+        <a href="{{ github }}" target="_blank" rel="noopener">github.com/Prithu-Nagar</a>.
+        The arcade is <a href="https://python-arcade-games.onrender.com/" target="_blank" rel="noopener">deployed on Render</a>
+        and playable now; the roadmap is public with CI; AURA stays private on purpose.
+    </p>
+
+    <div class="projects-grid">
+        {% for p in projects %}
+            {{ project_card(p, compact=false) }}
+        {% endfor %}
+    </div>
+
+    <div class="api-note reveal">
+        <p>
+            <strong>This page is data-driven.</strong> The cards above render from a shared
+            project catalog that the same app exposes as JSON at
+            <code>/api/projects</code> — try it in the terminal:
+            <code>curl /api/projects</code>.
+        </p>
+    </div>
+</section>
+{% endblock %}
