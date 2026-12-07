@@ -9,17 +9,18 @@ thing ships as a gunicorn web service.
 | Route | What it does |
 |---|---|
 | `/` | Hero, stats, about, skills, featured project cards, latest posts (fresh DB query) |
-| `/projects` | Full detail cards for all three projects |
+| `/projects` | Full detail cards for all four projects |
 | `/blog` · `/blog/<slug>` | Blog — posts are rows in the database, seeded on first boot |
 | `/contact` | Contact form that validates and persists to the DB (no fake "email sent") |
 | `/api/posts` · `/api/projects` · `/api/stats` | JSON API |
 | `/healthz` | Service health endpoint (used by Render) |
 
-### The three projects shown on the site
+### The four project cards on the site
 
 - **[AURA](https://github.com/Prithu-Nagar/AURA)** *(private)* — local-first voice AI assistant (Web Speech API + pyttsx3 + psutil + SQLite memory).
 - **[Arcade Games](https://github.com/Prithu-Nagar/Arcade_Games)** *(private repo, public deploy)* — Flask browser arcade with multiplayer rooms. Live: <https://python-arcade-games.onrender.com/>
 - **[Backend Engineer Roadmap](https://github.com/Prithu-Nagar/backend-engineer-roadmap)** *(public)* — day-by-day DSA→GenAI roadmap with 8 scoped projects and CI.
+- **[IIIT-Hyderabad PG Projects](https://www.mygreatlearning.com/eportfolio/prithu-nagar)** *(e-portfolio)* — 10 graded course deliverables across two phases (OOP, DSA, DB, Flask/MySQL, H2O ML + Docker batch serving, Vagrant/AWS, MongoDB, MLflow), linked to the public learner e-portfolios.
 
 Private repos are badged as private on the site; links work for anyone with access.
 
