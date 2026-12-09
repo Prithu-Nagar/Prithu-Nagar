@@ -85,3 +85,9 @@ def create_app() -> Flask:
         models.seed_if_empty()
 
     return app
+
+
+# WSGI entrypoint: `gunicorn app:app` imports this package and grabs `app`.
+# (The former top-level `app.py` was shadowed by this `app/` package and
+# removed; keep the module-level instance here so `app:app` resolves.)
+app = create_app()

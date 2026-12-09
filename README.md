@@ -30,10 +30,13 @@ Private repos are badged as private on the site; links work for anyone with acce
 python -m venv venv
 # Windows: venv\Scripts\activate   |   Linux/mac: source venv/bin/activate
 pip install -r requirements.txt
-python app.py            # dev server on :5000
+flask --app app run      # dev server on :5000
 ```
 
-Or: `flask --app app run`
+> The WSGI entrypoint lives in the `app` package (`app/__init__.py`), which
+> exposes the module-level `app` instance that gunicorn (`app:app`) loads.
+> Note: for the Flask CLI the target is just `app` (the package), **not**
+> `app.app` — `app.app` would be read as a submodule path (`app/app.py`).
 
 The SQLite database is created and seeded automatically in `instance/portfolio.db`
 on first run (gitignored).
@@ -54,8 +57,8 @@ button links to exactly that path.
 ```
 app/            Flask app factory, models, project catalog, blueprints
   routes/       pages.py (HTML routes) + api.py (JSON API)
+  __init__.py   also exposes the module-level `app` WSGI instance gunicorn loads (`app:app`)
 templates/      Jinja2 (base with theme toggle, one file per page, macros.html for cards)
 static/         style.css (dark + light themes), app.js (theme, reveal, counters, status),
                 prithu.jpeg  (+ Prithu_Nagar-Resume.pdf — add this file)
-app.py          Entrypoint
 ```
