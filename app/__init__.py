@@ -38,7 +38,9 @@ def create_app() -> Flask:
         static_folder=os.path.join(_ROOT, "static"),
     )
     app.config.update(
-        SECRET_KEY="dev-change-me-in-production",
+        # Honor the SECRET_KEY env var set on Render; fall back to a
+        # dev-only value locally.
+        SECRET_KEY=os.environ.get("SECRET_KEY", "dev-change-me-in-production"),
         SQLALCHEMY_DATABASE_URI="sqlite:///portfolio.db",
         SQLALCHEMY_TRACK_MODIFICATIONS=False,
     )

@@ -41,16 +41,28 @@ flask --app app run      # dev server on :5000
 The SQLite database is created and seeded automatically in `instance/portfolio.db`
 on first run (gitignored).
 
+Then update the resume: replace `static/Prithu_Nagar-Resume.pdf` (currently a
+clearly-labeled placeholder) with your actual CV, keeping the same file name —
+the "Download CV" button links to exactly that path.
+
 ## Deploy (Render)
 
 Add a **Web Service**:
 
+- Root Directory: `projects/Prithu-Nagar` *(if deployed from the monorepo)* —
+  or the standalone `Prithu-Nagar` repo root
 - Build command: `pip install -r requirements.txt`
 - Start command: `gunicorn --bind 0.0.0.0:$PORT app:app`
+- Env var: `SECRET_KEY` (long random string; the app falls back to a dev value
+  locally but expects this in production)
 - (Repo ships `Procfile`, `runtime.txt` and `run.sh` for one-click style deploys too.)
 
-Then drop your resume into `static/` as `Prithu_Nagar-Resume.pdf` — the "Download CV"
-button links to exactly that path.
+**Live:** <https://prithu-nagar.onrender.com>
+
+- **Keep it always awake:** Render's free instance sleeps after ~15 min of
+  idle. A UptimeRobot monitor pings `/healthz` every 5 min, so the portfolio
+  loads instantly instead of hitting a 20–45 s cold start. (Upgrading to a
+  paid Render instance would remove sleeps entirely.)
 
 ## Layout
 
@@ -60,5 +72,5 @@ app/            Flask app factory, models, project catalog, blueprints
   __init__.py   also exposes the module-level `app` WSGI instance gunicorn loads (`app:app`)
 templates/      Jinja2 (base with theme toggle, one file per page, macros.html for cards)
 static/         style.css (dark + light themes), app.js (theme, reveal, counters, status),
-                prithu.jpeg  (+ Prithu_Nagar-Resume.pdf — add this file)
+                prithu.jpeg, Prithu_Nagar-Resume.pdf (placeholder — replace with your CV)
 ```
