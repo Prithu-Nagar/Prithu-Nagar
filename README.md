@@ -41,9 +41,8 @@ flask --app app run      # dev server on :5000
 The SQLite database is created and seeded automatically in `instance/portfolio.db`
 on first run (gitignored).
 
-Then update the resume: replace `static/Prithu_Nagar-Resume.pdf` (currently a
-clearly-labeled placeholder) with your actual CV, keeping the same file name —
-the "Download CV" button links to exactly that path.
+The "Download CV" button links to `static/Prithu_Nagar-Resume.pdf`, the current
+resume. Regenerate it any time the CV data changes, keeping the same file name.
 
 ## Deploy (Render)
 
@@ -72,5 +71,5 @@ app/            Flask app factory, models, project catalog, blueprints
   __init__.py   also exposes the module-level `app` WSGI instance gunicorn loads (`app:app`)
 templates/      Jinja2 (base with theme toggle, one file per page, macros.html for cards)
 static/         style.css (dark + light themes), app.js (theme, reveal, counters, status),
-                prithu.jpeg, Prithu_Nagar-Resume.pdf (placeholder — replace with your CV)
+                prithu.jpeg, Prithu_Nagar-Resume.pdf (the live resume — regenerate when CV data changes)
 ```
