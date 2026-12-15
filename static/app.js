@@ -48,9 +48,20 @@
   var nums = document.querySelectorAll('.stat-num[data-count]');
   if (!nums.length) return;
 
+  function finish(el) {
+    el.textContent = parseInt(el.dataset.count, 10) || 0;
+  }
+
+  // Reduced motion: show final values immediately, no animation.
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) {
+    nums.forEach(finish);
+    return;
+  }
+
   function animate(el) {
     var target = parseInt(el.dataset.count, 10) || 0;
-    if (!('requestAnimationFrame' in window)) { el.textContent = target; return; }
+    if (!('requestAnimationFrame' in window)) { finish(el); return; }
     var start = null, dur = 900;
     function step(ts) {
       if (!start) start = ts;

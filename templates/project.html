@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% set c = project.case %}
+{% block title %}{{ project.name }} — Case Study · Prithu Nagar{% endblock %}
+{% block description %}{{ c.overview }}{% endblock %}
+{% block og_title %}{{ project.name }} — Case Study · Prithu Nagar{% endblock %}
+
+{% block content %}
+<article class="section post case-study">
+    <div class="post-meta">
+        <a href="{{ url_for('pages.projects_page') }}">&larr; All projects</a>
+        {% if project.public %}<span class="badge badge-public">Public repo</span>{% else %}<span class="badge badge-private">Private repo</span>{% endif %}
+        {% if project.live %}<span class="badge badge-live">Live</span>{% endif %}
+    </div>
+
+    <header class="case-header">
+        <div class="project-icon" aria-hidden="true">{{ project.emoji }}</div>
+        <h1 class="case-title">{{ project.name }}</h1>
+        <p class="project-tagline">{{ project.tagline }}</p>
+    </header>
+
+    <div class="case-grid">
+        <section class="case-section">
+            <h2>Overview</h2>
+            <p>{{ c.overview }}</p>
+        </section>
+
+        <section class="case-section">
+            <h2>Problem</h2>
+            <p>{{ c.problem }}</p>
+        </section>
+
+        <section class="case-section">
+            <h2>Solution</h2>
+            <p>{{ c.solution }}</p>
+        </section>
+
+        <section class="case-section">
+            <h2>Architecture</h2>
+            <p class="case-sub">{{ c.architecture.title }}:</p>
+            <ol class="arch-flow" aria-label="{{ c.architecture.title }}">
+                {% for step in c.architecture.steps %}
+                <li>
+                    <strong>{{ step[0] }}</strong>
+                    <span>{{ step[1] }}</span>
+                </li>
+                {% endfor %}
+            </ol>
+            {% if c.architecture.note %}<p class="arch-note">{{ c.architecture.note }}</p>{% endif %}
+        </section>
+
+        <section class="case-section">
+            <h2>Implementation</h2>
+            <ul class="feature-list">
+                {% for item in c.implementation %}<li>{{ item }}</li>{% endfor %}
+            </ul>
+        </section>
+
+        <section class="case-section">
+            <h2>Testing</h2>
+            <p>{{ c.testing }}</p>
+        </section>
+
+        <section class="case-section">
+            <h2>Deployment</h2>
+            <p>{{ c.deployment }}</p>
+        </section>
+
+        {% if c.challenges %}
+        <section class="case-section">
+            <h2>Challenges</h2>
+            <ul class="feature-list">
+                {% for item in c.challenges %}<li>{{ item }}</li>{% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        <section class="case-section">
+            <h2>Stack</h2>
+            <div class="chips">
+                {% for t in project.stack %}<span class="chip">{{ t }}</span>{% endfor %}
+            </div>
+        </section>
+
+        <section class="case-section">
+            <h2>What I learned</h2>
+            <ul class="feature-list">
+                {% for item in c.learnings %}<li>{{ item }}</li>{% endfor %}
+            </ul>
+        </section>
+
+        {% if project.note %}<p class="private-note">{{ project.note }}</p>{% endif %}
+
+        <div class="card-links">
+            <a class="card-link" href="{{ project.repo }}" target="_blank" rel="noopener">
+                {{ project.link_label or ('View code' if not project.public else 'View roadmap') }} ↗
+            </a>
+            {% if project.repo_2 %}
+            <a class="card-link" href="{{ project.repo_2 }}" target="_blank" rel="noopener">
+                {{ project.link_label_2 or 'Second e-portfolio' }} ↗
+            </a>
+            {% endif %}
+            {% if project.live %}
+            <a class="card-link card-link-live" href="{{ project.live }}" target="_blank" rel="noopener">
+                Live demo ↗
+            </a>
+            {% endif %}
+            {% if project.ci_badge %}
+            <img class="ci-badge" src="{{ project.ci_badge }}" alt="CI workflow status" loading="lazy">
+            {% endif %}
+        </div>
+    </div>
+</article>
+{% endblock %}

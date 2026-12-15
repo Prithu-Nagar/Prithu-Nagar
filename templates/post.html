@@ -1,10 +1,18 @@
 {% extends "base.html" %}
 
 {% block title %}{{ post.title }} — Prithu Nagar{% endblock %}
+{% block description %}{{ post.title }} — {{ post.category }}, by Prithu Nagar.{% endblock %}
+{% block og_title %}{{ post.title }} — Prithu Nagar{% endblock %}
+{% block og_description %}{{ post.category }}{% endblock %}
 
 {% block content %}
 <article class="section post">
-    <p class="post-meta">{{ post.created_at|timeago }} · {{ post.content|reading_time }} min read</p>
+    <div class="post-meta">
+        <span class="badge badge-neutral blog-cat">{{ post.category }}</span>
+        <span>{{ post.created_at|timeago }}</span>
+        <span>·</span>
+        <span>{{ post.content|reading_time }} min read</span>
+    </div>
     <h1 class="post-title">{{ post.title }}</h1>
     <div class="post-body">
         {{ post.content|paragraphs }}

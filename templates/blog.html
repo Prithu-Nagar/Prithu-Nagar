@@ -1,22 +1,24 @@
 {% extends "base.html" %}
 
-{% block title %}Blog — Prithu Nagar{% endblock %}
+{% block title %}Writing — Prithu Nagar{% endblock %}
 
 {% block content %}
 <section class="section">
-    <h2 class="section-title">Blog</h2>
+    <h2 class="section-title">Technical Writing</h2>
     <p class="section-sub">
-        Write-ups on what I build. Posts are rows in a SQLite database (Flask-SQLAlchemy),
-        seeded on first boot — you can also read them at
-        <code>/api/posts</code>.
+        How I document and explain engineering work — case studies, post-mortems,
+        and the reasoning behind architecture choices. Posts live in this site's
+        database (Flask-SQLAlchemy), seeded on first boot — you can also read
+        them at <code>/api/posts</code>.
     </p>
 
     {% if posts %}
     <div class="blog-grid">
         {% for p in posts %}
         <article class="blog-item reveal">
+            <span class="badge badge-neutral blog-cat">{{ p.category }}</span>
             <h3><a href="{{ url_for('pages.post', slug=p.slug) }}">{{ p.title }}</a></h3>
-            <p>{{ p.created_at|timeago }} · {{ p.content|reading_time }} min read</p>
+            <p class="blog-meta">{{ p.created_at|timeago }} · {{ p.content|reading_time }} min read</p>
         </article>
         {% endfor %}
     </div>

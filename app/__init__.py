@@ -5,7 +5,7 @@ from datetime import datetime
 from flask import Flask, render_template
 from markupsafe import Markup, escape
 
-from . import models
+from . import content, models
 
 # Repo root (project-layout: templates/ and static/ live next to the app package).
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -59,6 +59,13 @@ def create_app() -> Flask:
             "now": datetime.utcnow(),
             "github": "https://github.com/Prithu-Nagar",
             "linkedin": "https://in.linkedin.com/in/prithu-nagar",
+            "site_base": "https://prithu-nagar.onrender.com",
+            "exp": content.EXPERIENCE,
+            "edu": content.EDUCATION,
+            "certs": content.CERTIFICATIONS,
+            "skill_groups": content.SKILL_GROUPS,
+            "highlights": content.HIGHLIGHTS,
+            "about_paras": content.ABOUT,
         }
 
     @app.template_filter("timeago")

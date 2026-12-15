@@ -1,25 +1,30 @@
 {% extends "base.html" %}
 {% from "macros.html" import project_card %}
 
-{% block title %}Prithu Nagar — Full Stack LLM Analyst{% endblock %}
+{% block title %}Prithu Nagar — Python Backend Engineer{% endblock %}
+{% block description %}Prithu Nagar — Python backend engineer. Enterprise Python migration at Accenture, a public backend lab with 236 CI tests and release audits, and a Flask portfolio that deploys itself.{% endblock %}
 
 {% block content %}
 <!-- ===== Hero ===== -->
 <section class="hero">
     <div class="reveal">
-        <p class="hero-eyebrow">Hi, I am</p>
-        <h1>Prithu Nagar</h1>
-        <p class="hero-sub">Full Stack LLM Analyst @ Accenture · GenAI Leader Certified · Python Developer</p>
+        <p class="hero-eyebrow">Python Backend Engineer</p>
+        <h1>Building Reliable <span class="accent">Backend Systems</span> with Python</h1>
+        <p class="hero-sub">
+            Enterprise migration work at Accenture · public backend lab with CI and release
+            audits · Flask, Django, FastAPI
+        </p>
         <p class="hero-about">
-            Full Stack LLM Analyst at Accenture working on enterprise Python migration,
-            CBN parsers and Jenkins/Docker CI/CD. PG in Data Science (IIIT Hyderabad),
-            B.Tech CSE (GL Bajaj, Greater Noida), GenAI Leader certified — and I keep a
-            public day-by-day roadmap from DSA to GenAI.
+            I own Python services the way they're actually run in production: tests that
+            execute, clean-clone builds, CI pipelines, and documentation of what a system
+            can't do. This site is itself one such service — Flask, SQLite, a JSON API,
+            deployed behind gunicorn on Render.
         </p>
         <div class="hero-actions">
-            <a class="btn btn-primary" href="{{ url_for('static', filename='Prithu_Nagar-Resume.pdf') }}" target="_blank" rel="noopener">Download CV</a>
-            <a class="btn" href="{{ url_for('pages.contact') }}">Contact Me</a>
-            <a class="btn btn-ghost" href="{{ url_for('pages.projects_page') }}">See Projects ↓</a>
+            <a class="btn btn-primary" href="{{ url_for('static', filename='Prithu_Nagar-Resume.pdf') }}" target="_blank" rel="noopener">Download Resume</a>
+            <a class="btn" href="{{ url_for('pages.projects_page') }}">View Projects</a>
+            <a class="btn btn-ghost" href="{{ github }}" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="btn btn-ghost" href="{{ linkedin }}" target="_blank" rel="noopener">LinkedIn ↗</a>
         </div>
     </div>
     <div class="hero-pic reveal">
@@ -28,71 +33,166 @@
 </section>
 
 <!-- ===== Stats strip ===== -->
-<section class="stats reveal container">
+<section class="stats reveal container" aria-label="Site statistics">
     <div class="stat"><span class="stat-num" data-count="{{ stats.projects }}">0</span><span class="stat-label">Projects shipped</span></div>
     <div class="stat"><span class="stat-num" data-count="{{ stats.posts }}">0</span><span class="stat-label">Blog posts</span></div>
-    <div class="stat"><span class="stat-num" data-count="{{ stats.messages }}">0</span><span class="stat-label">Messages in inbox</span></div>
     <div class="stat"><span class="stat-num" data-count="{{ stats.live_deployments }}">0</span><span class="stat-label">Live deploys</span></div>
 </section>
 
-<!-- ===== About ===== -->
-<section class="section reveal" id="about">
-    <h2 class="section-title">About Me</h2>
-    <ul class="about-list">
-        <li>Creative thinker, comfortable building software from data structures up to deployed services.</li>
-        <li>Ships Flask web services end-to-end — gunicorn, Procfile, health checks, Render.</li>
-        <li>Works across the stack I actually use: Python, SQL, Flask/Django/FastAPI, AWS.</li>
-        <li>Keeps a public day-by-day learning log so progress is verifiable, not just claimed.</li>
-    </ul>
-    <p class="about-connect">Find me on
-        <a href="{{ github }}" target="_blank" rel="noopener">GitHub</a> ·
-        <a href="{{ linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+<!-- ===== Experience ===== -->
+<section class="section reveal" id="experience">
+    <h2 class="section-title">Experience</h2>
+    <p class="section-sub">
+        Where I've worked and what I owned. The résumé has the full detail —
+        <a href="{{ url_for('static', filename='Prithu_Nagar-Resume.pdf') }}" target="_blank" rel="noopener">PDF here</a>.
     </p>
-</section>
-
-<!-- ===== Skills ===== -->
-<section class="section reveal" id="skills">
-    <h2 class="section-title">My Skills</h2>
-    <div class="skills">
-        {% for s, pct in [("Python", 90), ("Flask", 85), ("SQL", 80), ("AWS", 80), ("HTML/CSS", 80), ("JavaScript", 50), ("C", 65), ("Java", 50)] %}
-        <div class="skill">
-            <div class="skill-top"><span>{{ s }}</span><span class="pct">{{ pct }}%</span></div>
-            <meter value="{{ pct }}" min="0" max="100">{{ pct }}%</meter>
+    <div class="timeline">
+        {% for e in exp %}
+        <div class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-body">
+                <div class="timeline-head">
+                    <h3 class="timeline-role">{{ e.role }}</h3>
+                    <span class="timeline-period">{{ e.period }}</span>
+                </div>
+                <p class="timeline-org">
+                    {% if e.org_url %}<a href="{{ e.org_url }}" target="_blank" rel="noopener">{{ e.org }}</a>{% else %}{{ e.org }}{% endif %}
+                    <span class="timeline-where">{{ e.where }}</span>
+                    {% if e.current %}<span class="badge badge-live">Current</span>{% endif %}
+                </p>
+                <p class="timeline-summary">{{ e.summary }}</p>
+                <ul class="feature-list">
+                    {% for pt in e.points %}<li>{{ pt }}</li>{% endfor %}
+                </ul>
+                <div class="chips">
+                    {% for t in e.tags %}<span class="chip">{{ t }}</span>{% endfor %}
+                </div>
+            </div>
         </div>
         {% endfor %}
     </div>
 </section>
 
-<!-- ===== Projects ===== -->
+<!-- ===== Featured Projects ===== -->
 <section class="section reveal" id="projects">
     <h2 class="section-title">Featured Projects</h2>
     <p class="section-sub">
-        The repos live on <a href="{{ github }}" target="_blank" rel="noopener">GitHub</a> — two are private and the cards say so; the arcade is
-        <a href="https://python-arcade-games.onrender.com/" target="_blank" rel="noopener">live right now</a>.
-        The IIIT-Hyderabad entry links to the public learner e-portfolios.
+        The strongest work first. The two live ones —
+        <a href="https://python-arcade-games.onrender.com/" target="_blank" rel="noopener">the arcade</a>
+        and <a href="{{ url_for('pages.project_detail', slug='roadmap') }}">the backend lab</a> — are worth
+        clicking through; the case-study links tell you exactly what each one proves.
+        All repos are under <a href="{{ github }}" target="_blank" rel="noopener">github.com/Prithu-Nagar</a>.
     </p>
     <div class="projects-grid">
         {% for p in projects %}
             {{ project_card(p, compact=true) }}
         {% endfor %}
     </div>
-    <a class="section-link" href="{{ url_for('pages.projects_page') }}">Full project details →</a>
+    <a class="section-link" href="{{ url_for('pages.projects_page') }}">All projects →</a>
 </section>
 
-<!-- ===== Latest writing ===== -->
+<!-- ===== Engineering Highlights ===== -->
+<section class="section reveal" id="highlights">
+    <h2 class="section-title">Engineering Highlights</h2>
+    <p class="section-sub">
+        Numbers I can actually defend — each one points at evidence you can inspect
+        in the repositories or the résumé.
+    </p>
+    <div class="highlights-grid">
+        {% for h in highlights %}
+        <div class="highlight">
+            <span class="highlight-stat">{{ h.stat }}</span>
+            <span class="highlight-label">{{ h.label }}</span>
+            <span class="highlight-detail">{{ h.detail }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ===== Technical Expertise ===== -->
+<section class="section reveal" id="skills">
+    <h2 class="section-title">Technical Expertise</h2>
+    <p class="section-sub">
+        Grouped by what I actually use them for — no percentage bars, because a number
+        on a bar is a claim. The skill list is the claim; the repos are the evidence.
+    </p>
+    <div class="skill-groups">
+        {% for g in skill_groups %}
+        <div class="skill-group">
+            <h3 class="skill-group-title">{{ g.group }}</h3>
+            <div class="chips">
+                {% for item in g.skills %}<span class="chip">{{ item }}</span>{% endfor %}
+            </div>
+            <p class="skill-group-note">{{ g.note }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ===== Education & Certifications ===== -->
+<section class="section reveal" id="education">
+    <h2 class="section-title">Education &amp; Certifications</h2>
+    <div class="edu-grid">
+        <div class="edu-card">
+            <h3 class="edu-card-title">Education</h3>
+            {% for d in edu %}
+            <div class="edu-item">
+                <div class="edu-head">
+                    <strong>{{ d.degree }}</strong>
+                    <span class="edu-period">{{ d.period }}</span>
+                </div>
+                <p class="edu-school">{{ d.school }}</p>
+                <p class="edu-detail">{{ d.detail }}</p>
+                {% if d.link %}<a class="edu-link" href="{{ d.link }}" target="_blank" rel="noopener">e-portfolio ↗</a>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        <div class="edu-card">
+            <h3 class="edu-card-title">Certifications</h3>
+            <ul class="cert-list">
+                {% for c in certs %}
+                <li>
+                    <strong>{{ c.name }}</strong>
+                    <span class="cert-issuer">{{ c.issuer }}{% if c.year %} · {{ c.year }}{% endif %}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Technical Writing ===== -->
 {% if posts %}
 <section class="section reveal" id="writing">
-    <h2 class="section-title">Latest Writing</h2>
-    <p class="section-sub">Blog posts live in the database — this list is a fresh query, not a template copy.</p>
+    <h2 class="section-title">Technical Writing</h2>
+    <p class="section-sub">
+        How I document and explain engineering work. Posts live in this site's database —
+        the list below is a fresh query, not a template copy.
+    </p>
     <div class="blog-grid">
         {% for p in posts %}
         <article class="blog-item">
+            <span class="badge badge-neutral blog-cat">{{ p.category }}</span>
             <h3><a href="{{ url_for('pages.post', slug=p.slug) }}">{{ p.title }}</a></h3>
-            <p>{{ p.created_at|timeago }} · {{ p.content|reading_time }} min read</p>
+            <p class="blog-meta">{{ p.created_at|timeago }} · {{ p.content|reading_time }} min read</p>
         </article>
         {% endfor %}
     </div>
     <a class="section-link" href="{{ url_for('pages.blog') }}">All posts →</a>
 </section>
 {% endif %}
+
+<!-- ===== Contact ===== -->
+<section class="section reveal" id="contact">
+    <h2 class="section-title">Let's Talk Engineering</h2>
+    <p class="section-sub">
+        A role, a project idea, or a question about anything on this site.
+        <a href="{{ url_for('pages.contact') }}">The form goes straight into this app's database</a> —
+        no mailing list, no analytics, no third parties.
+    </p>
+    <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ url_for('pages.contact') }}">Get in touch</a>
+        <a class="btn btn-ghost" href="mailto:prithunagar8@gmail.com">Email directly</a>
+    </div>
+</section>
 {% endblock %}

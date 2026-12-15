@@ -6,6 +6,17 @@ from flask_sqlalchemy import SQLAlchemy
 db = SQLAlchemy()
 
 
+# Editorial categories for the Technical Writing section, keyed by post
+# slug. Kept as data (not a DB column) so a fresh deploy needs no
+# migration and a redeploy of updated articles keeps working.
+POST_CATEGORIES = {
+    "authoritative-multiplayer-flask": "Backend Engineering",
+    "local-first-voice-pipeline": "Applied GenAI",
+    "backend-roadmap-lessons": "Engineering Lessons",
+    "flask-portfolio-redesign": "Backend Engineering",
+}
+
+
 class Post(db.Model):
     __tablename__ = "posts"
 
@@ -15,10 +26,19 @@ class Post(db.Model):
     content = db.Column(db.Text, nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
 
+    # Editorial category for the Technical Writing section, assigned by slug
+    # so no schema migration is needed on deployed instances (their SQLite
+    # file was created with the original table shape; db.create_all() does
+    # not add columns to existing tables).
+    @property
+    def category(self) -> str:
+        return POST_CATEGORIES.get(self.slug, "Engineering Notes")
+
     def to_dict(self):
         return {
             "title": self.title,
             "slug": self.slug,
+            "category": self.category,
             "url": f"/blog/{self.slug}",
             "created_at": self.created_at.isoformat() + "Z",
         }

@@ -1,18 +1,21 @@
 # Prithu Nagar — Portfolio
 
 A **dynamic Flask portfolio** — not a static site. Blog and contact messages live in
-SQLite (Flask-SQLAlchemy), the project catalog is exposed as a JSON API, and the whole
-thing ships as a gunicorn web service.
+SQLite (Flask-SQLAlchemy), the project catalog and editorial content (experience,
+education, skills, highlights) ship as a JSON API and static Python data, and the
+whole thing ships as a gunicorn web service.
 
 ## What's inside
 
 | Route | What it does |
 |---|---|
-| `/` | Hero, stats, about, skills, featured project cards, latest posts (fresh DB query) |
+| `/` | Hero, stats, experience timeline, featured project cards, engineering highlights, skill groups, education & certifications, latest posts, contact CTA |
 | `/projects` | Full detail cards for all four projects |
-| `/blog` · `/blog/<slug>` | Blog — posts are rows in the database, seeded on first boot |
-| `/contact` | Contact form that validates and persists to the DB (no fake "email sent") |
-| `/api/posts` · `/api/projects` · `/api/stats` | JSON API |
+| `/projects/<slug>` | Technical case-study pages for the three projects that have one (AURA, Arcade, Backend Engineer Roadmap); 404 for the others |
+| `/blog` · `/blog/<slug>` | Technical Writing — posts are rows in the database, seeded on first boot (nav label is "Writing") |
+| `/contact` | "Let's Talk Engineering" form; validates and persists to the DB, confirms only after the save succeeds. No public inbox counts. |
+| `/api/posts` · `/api/projects` · `/api/stats` | JSON API — `/api/stats` returns project/post counts and stack only; it deliberately does not expose message counts |
+| `/robots.txt` · `/sitemap.xml` | Crawler rules (disallows `/api/stats`) and a sitemap generated from static pages, post slugs and case-study URLs |
 | `/healthz` | Service health endpoint (used by Render) |
 
 ### The four project cards on the site
@@ -66,10 +69,12 @@ Add a **Web Service**:
 ## Layout
 
 ```
-app/            Flask app factory, models, project catalog, blueprints
-  routes/       pages.py (HTML routes) + api.py (JSON API)
+app/            Flask app factory, models, project catalog, editorial content, blueprints
+  projects.py   static project catalog (cards, sub-projects, case-study data) shared by HTML + API
+  content.py    experience, education, certifications, skill groups, highlights, about copy
+  routes/       pages.py (HTML routes incl. case studies, robots.txt, sitemap.xml) + api.py (JSON API)
   __init__.py   also exposes the module-level `app` WSGI instance gunicorn loads (`app:app`)
-templates/      Jinja2 (base with theme toggle, one file per page, macros.html for cards)
+templates/      Jinja2 (base with theme toggle, one file per page, macros.html for cards, project.html for case studies)
 static/         style.css (dark + light themes), app.js (theme, reveal, counters, status),
                 prithu.jpeg, Prithu_Nagar-Resume.pdf (the live resume — regenerate when CV data changes)
 ```

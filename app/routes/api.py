@@ -26,11 +26,13 @@ def list_projects():
 
 @api.get("/stats")
 def stats():
+    # No inbox message counts here — that number is deliberately kept
+    # off public surfaces (see the homepage stats block for the same rule).
     return jsonify(
         {
             "projects": project_count(),
             "posts": models.Post.query.count(),
-            "messages": models.ContactMessage.query.count(),
+            "live_deployments": 1,
             "stack": ["Flask", "SQLAlchemy", "SQLite"],
         }
     )

@@ -44,6 +44,11 @@
     {% if p.status %}<p class="project-status">{{ p.status }}</p>{% endif %}
 
     <div class="card-links">
+        {% if p.case %}
+        <a class="card-link card-link-case" href="{{ url_for('pages.project_detail', slug=p.id) }}">
+            View case study
+        </a>
+        {% endif %}
         <a class="card-link" href="{{ p.repo }}" target="_blank" rel="noopener">
             {{ p.link_label or ('View code' if not p.public else 'View roadmap') }} ↗
         </a>

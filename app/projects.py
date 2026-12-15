@@ -2,6 +2,11 @@
 
 Descriptions and features are taken from each repo's README so the site
 never claims something a repo doesn't have.
+
+Each catalog entry can carry a ``case`` dict (case-study data) which the
+``/projects/<id>`` route renders as an individual technical case study.
+Case-study content is kept in this module so the JSON API and the HTML
+pages always agree.
 """
 
 GITHUB = "https://github.com/Prithu-Nagar"
@@ -12,6 +17,7 @@ PROJECTS = [
         "name": "AURA",
         "emoji": "🎙️",
         "tagline": "A secure, modular, voice-controlled AI assistant that runs locally.",
+        "one_line": "Local-first voice assistant: browser speech-to-text, a whitelisted command router, persistent SQLite memory, and local text-to-speech — no cloud, no telemetry.",
         "description": (
             "Privacy-first by design: speech-to-text runs in the browser (Web Speech API), "
             "replies are spoken locally via pyttsx3, and every memory, log and setting stays "
@@ -33,12 +39,74 @@ PROJECTS = [
         "public": False,
         "live": None,
         "note": "Private repository — the link opens for anyone with access to it.",
+        "case": {
+            "overview": (
+                "AURA is a modular, voice-controlled assistant that runs entirely on your "
+                "machine. You speak a command; the assistant listens through the browser's "
+                "Web Speech API, routes it through a whitelisted command layer, does the work "
+                "locally (system stats, notes, app launchers, search), and replies through "
+                "local text-to-speech."
+            ),
+            "problem": (
+                "Most voice assistants send your microphone input to a cloud service. AURA "
+                "starts from the opposite constraint: the assistant must be usable on a "
+                "private machine, with no accounts, no cloud round-trip for the core loop, "
+                "and no way for a voice command to become arbitrary shell execution."
+            ),
+            "solution": (
+                "A local-first Python assistant with a modular command architecture: speech "
+                "input, intent routing, application logic and speech output are separate "
+                "modules behind one CLI, and a text-only mode keeps it usable on setups with "
+                "no microphone."
+            ),
+            "architecture": {
+                "title": "Voice pipeline",
+                "steps": [
+                    ("Voice input", "Microphone audio captured in the browser via the Web Speech API"),
+                    ("Speech recognition", "Browser-side STT produces text; nothing is sent to a server"),
+                    ("Intent / command routing", "Whitelisted command router matches intents (timer, note, search, system query)"),
+                    ("Application logic", "psutil for system stats, SQLite for memory, OS calls for app launchers"),
+                    ("Response generation", "Result formatted for spoken or written reply"),
+                    ("Speech output", "pyttsx3 speaks the reply locally; text mode shows it instead"),
+                ],
+                "note": (
+                    "All stages run on the local machine; the only network calls are "
+                    "opt-in utilities like web search."
+                ),
+            },
+            "implementation": [
+                "Command architecture — each capability is a module registered with the router; a misheard command falls back to the text-only path rather than dead-ending.",
+                "Memory with a category layer — notes are stored in SQLite with categories so 'remind me' can mean a timed note, a category search, or recalling something saved earlier; destructive clears require explicit confirmation.",
+                "System monitoring — CPU, RAM, disk, battery and uptime read through psutil, so a single command returns a snapshot instead of shelling out per metric.",
+                "Security posture — voice input can only reach whitelisted commands; restricted file paths; no telemetry; documented in SECURITY.md.",
+            ],
+            "testing": (
+                "pytest suite for the command router and memory layer, Ruff lint and mypy type "
+                "checks in CI on GitHub Actions; single-file distribution verified with "
+                "PyInstaller builds."
+            ),
+            "deployment": (
+                "Local-first application: no hosted deployment. Runs from source or as a "
+                "PyInstaller single-file build on Windows 10/11, macOS 12+ and Linux with "
+                "Python 3.10–3.13."
+            ),
+            "challenges": [
+                "Intent routing — the same word ('remind') can mean a timed note, a category search, or recalling a saved memory; the fix was a categorized memory layer with search and recall instead of one flat log.",
+                "Local TTS variance — pyttsx3 voices differ per platform, so the text-only mode is first-class rather than a fallback afterthought.",
+            ],
+            "learnings": [
+                "Privacy as an architectural constraint, not a feature: 'your machine is the backend' simplifies the whole design — no accounts, no API keys to leak, no network dependency on the core loop.",
+                "A fallback path kept first-class (text-only mode) means a misheard command degrades gracefully instead of failing.",
+                "Repository is private on purpose; a sanitized public version with the architecture and command docs is a likely next step.",
+            ],
+        },
     },
     {
         "id": "arcade",
         "name": "Arcade Games",
         "emoji": "🕹️",
         "tagline": "A Flask browser arcade with solo play and live multiplayer rooms.",
+        "one_line": "Three browser games with live multiplayer rooms where the server owns the game state — clients can't fake a win.",
         "description": (
             "Hangman, Word Jumble and Rock Paper Scissors in one Flask application. Play "
             "solo, or grab a room code and challenge someone live — the server owns the game "
@@ -58,12 +126,75 @@ PROJECTS = [
         "live": "https://python-arcade-games.onrender.com/",
         "live_healthy": "https://python-arcade-games.onrender.com/healthz",
         "note": "Private repository — code link requires access; the live site is public.",
+        "case": {
+            "overview": (
+                "A single Flask application hosting Hangman, Word Jumble and Rock Paper "
+                "Scissors, with solo play and live multiplayer rooms identified by a shared "
+                "room code — no accounts. Deployed as a gunicorn web service on Render."
+            ),
+            "problem": (
+                "Multiplayer browser games are usually built with WebSockets and a realtime "
+                "framework. The point here was the opposite: prove that plain Flask can run "
+                "authoritative multiplayer sessions with nothing but HTTP, and that the "
+                "server can own the state so a client can't declare itself the winner."
+            ),
+            "solution": (
+                "Rooms hold the real game on the server. The browser is a renderer: every "
+                "move is submitted as a request and validated against server-side state "
+                "before anything changes, so a player can't submit a 'guessed' word or a "
+                "fake RPS result. Identity is session-based — create or join with a room "
+                "code, nobody makes an account."
+            ),
+            "architecture": {
+                "title": "Request and game-state flow",
+                "steps": [
+                    ("Player", "Browser submits a move (letter, word, or RPS pick) for a room code"),
+                    ("Flask routes", "Endpoint resolves the room; the game module loads the room's state"),
+                    ("Game logic", "Move validated against authoritative server state (legal? turn? already won?)"),
+                    ("Room state", "In-memory room object holds players, board, status — the single source of truth"),
+                    ("Response", "Server-computed result and updated board returned; the browser re-renders"),
+                ],
+                "note": (
+                    "No WebSockets, no background workers, no external state store — the "
+                    "state lives in process memory, which is why the deploy runs a single "
+                    "gunicorn worker."
+                ),
+            },
+            "implementation": [
+                "Authoritative state — game rules live in one place (server modules); clients send intentions, never outcomes.",
+                "Session-based identity — Flask sessions plus room codes: create a room, share the code, play. No signup, no passwords.",
+                "Concurrent rooms — each room is an independent state object, so parallel matches don't share mutable data.",
+                "Operational hygiene — /healthz endpoint for Render, SECRET_KEY and secure session cookies in deployment configuration.",
+            ],
+            "testing": (
+                "pytest suite covering the game logic and the move-validation paths — a "
+                "client-supplied result never wins on its own. The /healthz endpoint lets "
+                "the platform (and a public status check on the site) tell when the app is "
+                "actually up."
+            ),
+            "deployment": (
+                "gunicorn web service on Render behind a Procfile, with a /healthz health "
+                "check. Single worker because rooms live in memory; the free tier sleeps "
+                "after ~15 idle minutes, which the site's live status dot surfaces honestly."
+            ),
+            "challenges": [
+                "No cheat path — every move is re-derived from server state, so winning conditions can only come from the rules engine, not from a client.",
+                "Memory-state tradeoff — rooms reset on restart and a single worker is required; this is documented as a known limitation rather than papered over with a distributed store.",
+                "Cold starts — the free-tier sleep means the first request after idle can take 20–45s; a UptimeRobot ping to /healthz keeps it awake in practice.",
+            ],
+            "learnings": [
+                "Plain Flask is enough for authoritative HTTP-based multiplayer — the hard part was deciding what the server owns, not the transport.",
+                "Documenting limitations (room reset, free-tier sleep) next to the live demo is more credible than claiming they don't exist.",
+                "The deploy story (gunicorn + Procfile + /healthz + Render) is identical to this portfolio's, which is itself the test that the pattern works.",
+            ],
+        },
     },
     {
         "id": "roadmap",
         "name": "Backend Engineer Roadmap",
         "emoji": "🗺️",
         "tagline": "A day-by-day path from DSA to GenAI, with eight portfolio projects.",
+        "one_line": "A public day-by-day backend engineering lab: eight scoped projects, 236 CI tests, and a release audit you can read in the repo.",
         "description": (
             "A structured, public, day-by-day route to interview-ready backend engineering: "
             "fundamentals and backend through Day 30, databases & distributed systems to 40, "
@@ -99,12 +230,74 @@ PROJECTS = [
         "public": True,
         "live": None,
         "note": None,
+        "case": {
+            "overview": (
+                "A public, day-by-day engineering lab: a 90-day log from DSA fundamentals "
+                "through production engineering, GenAI and interview preparation, backed by "
+                "eight scoped projects, each a standalone codebase with its own README, "
+                "tests and honest limitation notes."
+            ),
+            "problem": (
+                "Learning roadmaps usually end in a wall of notes with no verifiable "
+                "output. The constraint here was the opposite: every claim in the log should "
+                "point at code that builds clean, passes tests and ships behind CI."
+            ),
+            "solution": (
+                "A monorepo of eight projects — Task Manager (Flask + JWT), URL Shortener "
+                "(Django/DRF vs FastAPI), Expense Tracker (FastAPI + Redis), RAG/Agent "
+                "prototype, Rate Limiter, Notification System, Chat, News Feed — with "
+                "GitHub Actions CI across the whole repo and a written release audit that "
+                "records exactly what was verified and when."
+            ),
+            "architecture": {
+                "title": "How the lab is organized",
+                "steps": [
+                    ("Day-by-day log", "Public log through Day 90 — decisions, dead-ends and fixes, honestly written"),
+                    ("Eight projects", "Each a standalone codebase with its own README, tests and limitation notes"),
+                    ("System-design HLDs", "Design docs written alongside each project (URL Shortener, Rate Limiter, Chat, News Feed, Notification)"),
+                    ("CI matrix", "GitHub Actions runs the whole monorepo on Python 3.12 and 3.14 — 236 tests"),
+                    ("Integration checks", "Live Redis and live PostgreSQL checks in CI, plus clean-clone builds"),
+                    ("Release audit", "Written audit (2026-12-07, READY, v1.0-portfolio) recording which evidence each project met"),
+                ],
+                "note": (
+                    "'MVP verified' in the repo's release audit describes the recorded "
+                    "acceptance decision — not a claim of production hardening."
+                ),
+            },
+            "implementation": [
+                "Testing strategy — 236 project tests across the eight codebases; CI must stay green on every push.",
+                "CI/CD workflow — GitHub Actions matrix over Python 3.12 and 3.14, with clean-clone verification so a fresh checkout builds exactly as a newcomer's would.",
+                "Database integration — live Redis and live PostgreSQL service checks in CI, not just mocked adapters.",
+                "Honest limitation notes — every project records what it does not do (e.g. the RAG live-OpenAI path is an opt-in extra, not part of acceptance).",
+            ],
+            "testing": (
+                "The whole lab runs as a CI test suite: 236 tests on Python 3.12 and 3.14, "
+                "clean-clone builds, and live Redis/PostgreSQL integration checks. The "
+                "release audit (2026-12-07) records all eight projects as READY, tagged "
+                "v1.0-portfolio."
+            ),
+            "deployment": (
+                "The roadmap itself is a public repository — the 'deployment' is the CI "
+                "pipeline. Individual projects document their own run instructions; the "
+                "release audit ties each acceptance decision to the specific test evidence."
+            ),
+            "challenges": [
+                "RAG retrieval quality — the hardest part: retrieval quality is a judgment call, not a test you can green; the prototype's acceptance scope was defined accordingly.",
+                "Keeping CI green across eight codebases on two Python versions — the rule is that a repo stays readable only while its build stays green.",
+            ],
+            "learnings": [
+                "Build first, read second — every scoped project forced real decisions: where auth lives, how an API gets versioned, what actually deserves a cache.",
+                "CI from day one. A clean-clone check that fails means the onboarding docs are wrong; that made the docs honest.",
+                "The lab is evidence of engineering discipline, not a substitute for applications — the strongest individual projects (Task Manager, URL Shortener) are the ones worth reading directly.",
+            ],
+        },
     },
     {
-        "id": "iiith",
+        "id": "iiit-h",
         "name": "IIIT-Hyderabad PG Projects",
         "emoji": "🎓",
         "tagline": "Graded course projects from the post-graduate Data Science program — OOP to ML, Docker and AWS.",
+        "one_line": "Selected academic work from the IIIT-Hyderabad post-graduate Data Science program — ML, Flask backends, Docker and AWS, as graded deliverables.",
         "description": (
             "Project work completed as part of a post-graduate Data Science program at "
             "IIIT Hyderabad: from OOP, DSA and database foundations — a Flask restaurant "
@@ -190,6 +383,25 @@ PROJECTS = [
         "note": "Graded deliverables from the IIIT-Hyderabad post-graduate Data Science program; summaries above are from the learner's public e-portfolios (prithu-nagar and prithu-nagar2).",
     },
 ]
+
+# Projects that have a case-study page (/projects/<id>).
+CASE_STUDY_IDS = [p["id"] for p in PROJECTS if p.get("case")]
+
+# Projects featured on the homepage, in display order.
+FEATURED_IDS = ["arcade", "roadmap", "aura"]
+
+
+def _by_id():
+    return {p["id"]: p for p in PROJECTS}
+
+
+def get_project(project_id: str):
+    return _by_id().get(project_id)
+
+
+def featured_projects():
+    ids = _by_id()
+    return [ids[i] for i in FEATURED_IDS if i in ids]
 
 
 def project_count() -> int:

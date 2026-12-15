@@ -1,10 +1,18 @@
 """HTML page routes."""
-from flask import Blueprint, flash, redirect, render_template, request
+from flask import Blueprint, Response, abort, flash, redirect, render_template, request
 
-from .. import models
-from ..projects import PROJECTS, project_count
+from .. import content, models
+from ..projects import PROJECTS, get_project, project_count
 
 pages = Blueprint("pages", __name__)
+
+ROBOTS_TXT = """\
+User-agent: *
+Allow: /
+Disallow: /api/stats
+
+Sitemap: https://prithu-nagar.onrender.com/sitemap.xml
+"""
 
 
 @pages.route("/")
@@ -13,17 +21,29 @@ def index():
     stats = {
         "projects": project_count(),
         "posts": models.Post.query.count(),
-        "messages": models.ContactMessage.query.count(),
         "live_deployments": 1,
     }
     return render_template(
-        "index.html", projects=PROJECTS, posts=posts, stats=stats, active="home"
+        "index.html",
+        projects=content.featured_projects(),
+        all_projects=PROJECTS,
+        posts=posts,
+        stats=stats,
+        active="home",
     )
 
 
 @pages.route("/projects")
 def projects_page():
     return render_template("projects.html", projects=PROJECTS, active="projects")
+
+
+@pages.route("/projects/<slug>")
+def project_detail(slug):
+    project = get_project(slug)
+    if project is None or not project.get("case"):
+        abort(404)
+    return render_template("project.html", project=project, active="projects")
 
 
 @pages.route("/blog")
@@ -40,8 +60,6 @@ def post(slug):
 
 @pages.route("/contact", methods=["GET", "POST"])
 def contact():
-    total = models.ContactMessage.query.count()
-
     if request.method == "POST":
         name = request.form.get("name", "").strip()
         email = request.form.get("email", "").strip()
@@ -60,9 +78,7 @@ def contact():
         if errors:
             for e in errors:
                 flash(e, "error")
-            return render_template(
-                "contact.html", active="contact", errors=errors, total=total
-            )
+            return render_template("contact.html", active="contact", errors=errors)
 
         models.db.session.add(
             models.ContactMessage(
@@ -74,7 +90,6 @@ def contact():
             )
         )
         models.db.session.commit()
-        total += 1
         kind = " (project collaboration)" if is_project else ""
         flash(
             f"Thanks, {name} — your message{kind} is saved. I'll reply to {email}.",
@@ -82,4 +97,35 @@ def contact():
         )
         return redirect(request.url)
 
-    return render_template("contact.html", active="contact", total=total)
+    return render_template("contact.html", active="contact")
+
+
+@pages.route("/robots.txt")
+def robots_txt():
+    return Response(ROBOTS_TXT, mimetype="text/plain")
+
+
+@pages.route("/sitemap.xml")
+def sitemap():
+    base = "https://prithu-nagar.onrender.com"
+    slugs = [p.slug for p in models.Post.query.all()]
+    urls = [
+        f"{base}/",
+        f"{base}/projects",
+        *[f"{base}/projects/{p['id']}" for p in PROJECTS if p.get("case")],
+        f"{base}/blog",
+        *[f"{base}/blog/{s}" for s in slugs],
+        f"{base}/contact",
+        f"{base}/healthz",
+    ]
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + "".join(
+            f"<url><loc>{u}</loc>"
+            f"<changefreq>weekly</changefreq></url>"
+            for u in urls
+        )
+        + "</urlset>"
+    )
+    return Response(xml, mimetype="application/xml")
