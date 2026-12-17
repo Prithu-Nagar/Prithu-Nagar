@@ -41,7 +41,7 @@ def projects_page():
 @pages.route("/projects/<slug>")
 def project_detail(slug):
     project = get_project(slug)
-    if project is None or not project.get("case"):
+    if project is None or (not project.get("case") and not project.get("case_redirect")):
         abort(404)
     return render_template("project.html", project=project, active="projects")
 
@@ -112,11 +112,11 @@ def sitemap():
     urls = [
         f"{base}/",
         f"{base}/projects",
-        *[f"{base}/projects/{p['id']}" for p in PROJECTS if p.get("case")],
+        *[f"{base}/projects/{p['id']}" for p in PROJECTS if p.get("case") or p.get("case_redirect")],
         f"{base}/blog",
         *[f"{base}/blog/{s}" for s in slugs],
         f"{base}/contact",
-        f"{base}/healthz",
+        f"{base}/health",
     ]
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>'

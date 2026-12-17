@@ -275,7 +275,27 @@ code{font-family:var(--font-mono);font-size:.85em;background:var(--surface-2);pa
 .ci-badge{height:20px}
 .private-note{font-size:.8rem;color:var(--muted);font-style:italic}
 
-.api-note{
+/* ---------- Roadmap index (project detail with case_redirect) ---------- */
+.roadmap-grid{
+  display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+}
+.roadmap-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;display:grid;gap:12px;transition:border-color .2s;
+}
+.roadmap-card:hover{border-color:color-mix(in srgb, var(--accent) 35%, transparent)}
+.roadmap-card h3{font-size:1.1rem;font-weight:700;margin:0}
+.roadmap-card .card-actions{display:flex;gap:8px;justify-content:flex-end}
+.roadmap-card .button{display:inline-block;padding:8px 16px;border-radius:999px;
+  font-weight:600;font-size:.9rem;font-family:var(--font-sans);
+  border:1px solid var(--border);color:var(--text);background:var(--surface-2);
+  cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s,color .15s;}
+.roadmap-card .button:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
+.roadmap-card .button-live{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.roadmap-card .button-live:hover{color:var(--accent-ink);box-shadow:0 8px 24px -8px color-mix(in srgb, var(--accent) 50%, transparent)}
+
+/* ---------- Responsive ---------- */
+@media (prefers-reduced-motion:reduce){
   margin-top:32px;background:var(--surface);border:1px dashed var(--border);
   border-radius:12px;padding:16px 18px;font-size:.9rem;color:var(--muted);
 }

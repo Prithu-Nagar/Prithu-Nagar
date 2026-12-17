@@ -16,14 +16,14 @@ whole thing ships as a gunicorn web service.
 | `/contact` | "Let's Talk Engineering" form; validates and persists to the DB, confirms only after the save succeeds. No public inbox counts. |
 | `/api/posts` · `/api/projects` · `/api/stats` | JSON API — `/api/stats` returns project/post counts and stack only; it deliberately does not expose message counts |
 | `/robots.txt` · `/sitemap.xml` | Crawler rules (disallows `/api/stats`) and a sitemap generated from static pages, post slugs and case-study URLs |
-| `/healthz` | Service health endpoint (used by Render) |
+| `/health` | Service health endpoint (used by Render) |
 
 ### The four project cards on the site
 
 - **[AURA](https://github.com/Prithu-Nagar/AURA)** *(private)* — local-first voice AI assistant (Web Speech API + pyttsx3 + psutil + SQLite memory).
 - **[Arcade Games](https://github.com/Prithu-Nagar/Arcade_Games)** *(private repo, public deploy)* — Flask browser arcade with multiplayer rooms. Live: <https://python-arcade-games.onrender.com/>
 - **[Backend Engineer Roadmap](https://github.com/Prithu-Nagar/backend-engineer-roadmap)** *(public)* — day-by-day DSA→GenAI roadmap with 8 scoped projects and CI.
-- **[IIIT-Hyderabad PG Projects](https://www.mygreatlearning.com/eportfolio/prithu-nagar)** *(e-portfolio)* — 10 graded course deliverables across two phases (OOP, DSA, DB, Flask/MySQL, H2O ML + Docker batch serving, Vagrant/AWS, MongoDB, MLflow), linked to the public learner e-portfolios.
+- **[IIIT-Hyderabad PG Projects](https://www.mygreatlearning.com/eportfolio/prithu-nagar)** *(e-portfolio)* and (https://www.mygreatlearning.com/eportfolio/prithu-nagar2)** *(e-portfolio-2)* — 10 graded course deliverables across two phases (OOP, DSA, DB, Flask/MySQL, H2O ML + Docker batch serving, Vagrant/AWS, MongoDB, MLflow), linked to the public learner e-portfolios.
 
 Private repos are badged as private on the site; links work for anyone with access.
 
@@ -62,7 +62,7 @@ Add a **Web Service**:
 **Live:** <https://prithu-nagar.onrender.com>
 
 - **Keep it always awake:** Render's free instance sleeps after ~15 min of
-  idle. A UptimeRobot monitor pings `/healthz` every 5 min, so the portfolio
+  idle. A UptimeRobot monitor pings `/health` every 5 min, so the portfolio
   loads instantly instead of hitting a 20–45 s cold start. (Upgrading to a
   paid Render instance would remove sleeps entirely.)
 

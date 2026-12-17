@@ -102,7 +102,7 @@ _SEEDED_POSTS = [
             "client can't declare itself the winner of RPS or submit a 'guessed' word it "
             "cheated from the page source. Identity is session-based — you get a room code, "
             "you play, nobody makes an account.\n\n"
-            "It deploys as a gunicorn web service on Render with a /healthz endpoint, which is "
+            "It deploys as a gunicorn web service on Render with a /health endpoint, which is "
             "mostly about making the free-tier restarts and cold starts honest: the platform "
             "knows when the app is actually up."
         ),
@@ -116,7 +116,7 @@ _SEEDED_POSTS = [
             "Flask application: SQLite via SQLAlchemy, a JSON API at /api/posts, /api/projects "
             "and /api/stats, a blog backed by real rows in a database, and a contact form that "
             "actually persists instead of pretending to send email.\n\n"
-            "There's a /healthz endpoint, a light/dark theme that remembers your choice, and "
+            "There's a /health endpoint, a light/dark theme that remembers your choice, and "
             "the same gunicorn + Procfile deploy story as my arcade project — it goes up on "
             "Render as a web service. Blog and contact data live in a SQLite file that seeds "
             "itself on first boot, so even a fresh deploy volume comes up populated."

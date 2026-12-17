@@ -117,14 +117,14 @@ PROJECTS = [
             "Three classic games — Hangman, Word Jumble, Rock Paper Scissors — in a single Flask app",
             "Online multiplayer rooms — share a room code, no accounts, session-based identity",
             "Server-side authoritative state — the server validates every move, so a client can't cheat",
-            "Operational hygiene — /healthz endpoint, pytest test suite, SECRET_KEY and secure session cookies in deployment",
+            "Operational hygiene — /health endpoint, pytest test suite, SECRET_KEY and secure session cookies in deployment",
             "Known limitations documented — rooms reset on restart (one-worker deploy); the free Render tier may sleep",
         ],
         "stack": ["Python", "Flask", "gunicorn", "pytest", "Render"],
         "repo": f"{GITHUB}/Arcade_Games",
         "public": False,
         "live": "https://python-arcade-games.onrender.com/",
-        "live_healthy": "https://python-arcade-games.onrender.com/healthz",
+        "live_healthy": "https://python-arcade-games.onrender.com/health",
         "note": "Private repository — code link requires access; the live site is public.",
         "case": {
             "overview": (
@@ -164,28 +164,28 @@ PROJECTS = [
                 "Authoritative state — game rules live in one place (server modules); clients send intentions, never outcomes.",
                 "Session-based identity — Flask sessions plus room codes: create a room, share the code, play. No signup, no passwords.",
                 "Concurrent rooms — each room is an independent state object, so parallel matches don't share mutable data.",
-                "Operational hygiene — /healthz endpoint for Render, SECRET_KEY and secure session cookies in deployment configuration.",
+                "Operational hygiene — /health endpoint for Render, SECRET_KEY and secure session cookies in deployment configuration.",
             ],
             "testing": (
                 "pytest suite covering the game logic and the move-validation paths — a "
-                "client-supplied result never wins on its own. The /healthz endpoint lets "
+                "client-supplied result never wins on its own. The /health endpoint lets "
                 "the platform (and a public status check on the site) tell when the app is "
                 "actually up."
             ),
             "deployment": (
-                "gunicorn web service on Render behind a Procfile, with a /healthz health "
+                "gunicorn web service on Render behind a Procfile, with a /health health "
                 "check. Single worker because rooms live in memory; the free tier sleeps "
                 "after ~15 idle minutes, which the site's live status dot surfaces honestly."
             ),
             "challenges": [
                 "No cheat path — every move is re-derived from server state, so winning conditions can only come from the rules engine, not from a client.",
                 "Memory-state tradeoff — rooms reset on restart and a single worker is required; this is documented as a known limitation rather than papered over with a distributed store.",
-                "Cold starts — the free-tier sleep means the first request after idle can take 20–45s; a UptimeRobot ping to /healthz keeps it awake in practice.",
+                "Cold starts — the free-tier sleep means the first request after idle can take 20–45s; a UptimeRobot ping to /health keeps it awake in practice.",
             ],
             "learnings": [
                 "Plain Flask is enough for authoritative HTTP-based multiplayer — the hard part was deciding what the server owns, not the transport.",
                 "Documenting limitations (room reset, free-tier sleep) next to the live demo is more credible than claiming they don't exist.",
-                "The deploy story (gunicorn + Procfile + /healthz + Render) is identical to this portfolio's, which is itself the test that the pattern works.",
+                "The deploy story (gunicorn + Procfile + /health + Render) is identical to this portfolio's, which is itself the test that the pattern works.",
             ],
         },
     },
@@ -291,6 +291,49 @@ PROJECTS = [
                 "The lab is evidence of engineering discipline — the Task Manager and URL Shortener are the ones worth reading directly.",
             ],
         },
+        # Case study redirects to each project's README on GitHub
+        "case_redirect": {
+            "chatty-rooms": {
+                "live": "https://chatty-rooms.example.com",
+                "note": "A real-time web chat application with persistent chat rooms, user authentication, and SQLite-based message history.",
+                "readme": "https://github.com/Prithu-Nagar/backend-engineer-roadmap/blob/main/projects/chatty-rooms/README.md",
+            },
+            "task-manager": {
+                "live": None,
+                "note": "A complete REST API for task management with user authentication, JWT tokens, and CRUD operations for personal and team task tracking.",
+                "readme": "https://github.com/Prithu-Nagar/backend-engineer-roadmap/blob/main/projects/task-manager/README.md",
+            },
+            "url-shortener": {
+                "live": None,
+                "note": "A URL shortening service that converts long URLs into short, shareable links with click tracking and analytics dashboard.",
+                "readme": "https://github.com/Prithu-Nagar/backend-engineer-roadmap/blob/main/projects/url-shortener/README.md",
+            },
+            "expense-tracker": {
+                "live": None,
+                "note": "A personal finance tracker that records income and expenses, categorizes spending, and generates monthly financial reports.",
+                "readme": "https://github.com/Prithu-Nagar/backend-engineer-roadmap/blob/main/projects/expense-tracker/README.md",
+            },
+            "rag-agent-prototype": {
+                "live": None,
+                "note": "A prototype Retrieval-Augmented Generation system that combines document retrieval with LLM-based question answering over technical blogs.",
+                "readme": "https://github.com/Prithu-Nagar/backend-engineer-roadmap/blob/main/projects/rag-agent-prototype/README.md",
+            },
+            "rate-limiter": {
+                "live": None,
+                "note": "A token bucket rate limiter that controls API request flow to prevent abuse and ensure fair usage across multiple users.",
+                "readme": "https://github.com/Prithu-Nagar/backend-engineer-roadmap/blob/main/projects/rate-limiter/README.md",
+            },
+            "notification-system": {
+                "live": None,
+                "note": "A notification delivery system that sends email and in-app alerts via a worker queue pattern with retry and dead-letter handling.",
+                "readme": "https://github.com/Prithu-Nagar/backend-engineer-roadmap/blob/main/projects/notification-system/README.md",
+            },
+            "news-feed": {
+                "live": None,
+                "note": "A news aggregation platform that fetches articles, implements cursor-based pagination, and supports fan-out strategies for subscriber updates.",
+                "readme": "https://github.com/Prithu-Nagar/backend-engineer-roadmap/blob/main/projects/news-feed/README.md",
+            },
+        },
     },
     {
         "id": "iiit-h",
@@ -385,7 +428,7 @@ PROJECTS = [
 ]
 
 # Projects that have a case-study page (/projects/<id>).
-CASE_STUDY_IDS = [p["id"] for p in PROJECTS if p.get("case")]
+CASE_STUDY_IDS = [p["id"] for p in PROJECTS if p.get("case") or p.get("case_redirect")]
 
 # Projects featured on the homepage, in display order.
 FEATURED_IDS = ["arcade", "roadmap", "aura"]

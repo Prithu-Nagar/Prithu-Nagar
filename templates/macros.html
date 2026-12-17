@@ -44,7 +44,7 @@
     {% if p.status %}<p class="project-status">{{ p.status }}</p>{% endif %}
 
     <div class="card-links">
-        {% if p.case %}
+        {% if p.case or p.case_redirect %}
         <a class="card-link card-link-case" href="{{ url_for('pages.project_detail', slug=p.id) }}">
             View case study
         </a>

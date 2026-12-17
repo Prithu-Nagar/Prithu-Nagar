@@ -87,8 +87,8 @@ def create_app() -> Flask:
     def not_found(_e):
         return render_template("404.html"), 404
 
-    @app.route("/healthz")
-    def healthz():
+    @app.route("/health")
+    def health():
         return {"status": "ok"}
 
     with app.app_context():
