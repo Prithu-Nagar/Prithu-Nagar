@@ -59,6 +59,8 @@ def create_app() -> Flask:
             "now": datetime.utcnow(),
             "github": "https://github.com/Prithu-Nagar",
             "linkedin": "https://in.linkedin.com/in/prithu-nagar",
+            "x": "https://x.com/prithu_nagar",
+            "linktree": "https://linktr.ee/prithunagar",
             "site_base": "https://prithu-nagar.onrender.com",
             "exp": content.EXPERIENCE,
             "edu": content.EDUCATION,

@@ -65,11 +65,11 @@ _SEEDED_POSTS = [
         "created_at": _NOW - timedelta(days=63),
         "content": (
             "The day-by-day log in my backend roadmap repo has crossed sixty entries, and the "
-            "biggest shift is simple: build first, read second. Every scoped project — the Task "
+            "shift is simple: build first, read second. Every scoped project — the Task "
             "Manager REST API with JWT, the URL shortener where I compared Django/DRF against "
             "FastAPI, the expense tracker wired to Redis — forced real decisions: where auth "
             "lives, how an API gets versioned, what actually deserves a cache.\n\n"
-            "The RAG and agent prototype was the hardest, because retrieval quality is a "
+            "The RAG and agent prototype was challenging, because retrieval quality is a "
             "judgment call, not a test you can green. What I'm keeping: CI from day one, and "
             "the rule that a repo stays readable only while its build stays green."
         ),

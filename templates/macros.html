@@ -25,7 +25,7 @@
 
     {% if p.sub_projects and not compact %}
     <div class="subprojects">
-        <div class="subprojects-label">{{ p.sub_label or 'Inside the roadmap —' }} {{ p.sub_projects|length }}{{ p.sub_suffix or ' scoped projects:' }}</div>
+        <div class="subprojects-label">{{ p.sub_label or 'Scoped projects' }} {{ p.sub_projects|length }} total:</div>
         <div class="subprojects-grid">
             {% for sp in p.sub_projects %}
             <div class="subproject">

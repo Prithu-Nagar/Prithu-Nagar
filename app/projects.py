@@ -223,7 +223,7 @@ PROJECTS = [
             {"name": "Chat Application", "tech": "WebSocket rooms · cursor-based history"},
             {"name": "News Feed", "tech": "Cursor pagination · fan-out strategies"},
         ],
-        "status": "All 8 projects verified READY (2026-12-07) — tagged v1.0-portfolio: clean-clone CI on Python 3.12 & 3.14, 236 tests, live Redis + live PostgreSQL checks. The RAG live-OpenAI path is an opt-in extra, not part of acceptance.",
+        "status": "All 8 projects verified READY (2026-12-07) — tagged v1.0-portfolio: clean-clone CI on Python 3.12 & 3.14, 236 tests, live Redis + live PostgreSQL checks. The RAG live-OpenAI path is kept out of acceptance scope.",
         "stack": ["Flask", "Django", "FastAPI", "SQL", "Redis", "GitHub Actions"],
         "repo": f"{GITHUB}/backend-engineer-roadmap",
         "ci_badge": "https://img.shields.io/github/actions/workflow/status/Prithu-Nagar/backend-engineer-roadmap/ci.yml",
@@ -268,7 +268,7 @@ PROJECTS = [
                 "Testing strategy — 236 project tests across the eight codebases; CI must stay green on every push.",
                 "CI/CD workflow — GitHub Actions matrix over Python 3.12 and 3.14, with clean-clone verification so a fresh checkout builds exactly as a newcomer's would.",
                 "Database integration — live Redis and live PostgreSQL service checks in CI, not just mocked adapters.",
-                "Honest limitation notes — every project records what it does not do (e.g. the RAG live-OpenAI path is an opt-in extra, not part of acceptance).",
+                "Honest limitation notes — every project records what it does not do (e.g. the RAG live-OpenAI path is kept out of acceptance scope).",
             ],
             "testing": (
                 "The whole lab runs as a CI test suite: 236 tests on Python 3.12 and 3.14, "
@@ -288,7 +288,7 @@ PROJECTS = [
             "learnings": [
                 "Build first, read second — every scoped project forced real decisions: where auth lives, how an API gets versioned, what actually deserves a cache.",
                 "CI from day one. A clean-clone check that fails means the onboarding docs are wrong; that made the docs honest.",
-                "The lab is evidence of engineering discipline, not a substitute for applications — the strongest individual projects (Task Manager, URL Shortener) are the ones worth reading directly.",
+                "The lab is evidence of engineering discipline — the Task Manager and URL Shortener are the ones worth reading directly.",
             ],
         },
     },

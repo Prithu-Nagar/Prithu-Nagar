@@ -2,7 +2,7 @@
 {% from "macros.html" import project_card %}
 
 {% block title %}Prithu Nagar — Python Backend Engineer{% endblock %}
-{% block description %}Prithu Nagar — Python backend engineer. Enterprise Python migration at Accenture, a public backend lab with 236 CI tests and release audits, and a Flask portfolio that deploys itself.{% endblock %}
+{% block description %}Prithu Nagar — Python backend engineer. Public portfolio of eight scoped backend projects with CI, release audits and honest limitation notes.{% endblock %}
 
 {% block content %}
 <!-- ===== Hero ===== -->
@@ -43,8 +43,7 @@
 <section class="section reveal" id="experience">
     <h2 class="section-title">Experience</h2>
     <p class="section-sub">
-        Where I've worked and what I owned. The résumé has the full detail —
-        <a href="{{ url_for('static', filename='Prithu_Nagar-Resume.pdf') }}" target="_blank" rel="noopener">PDF here</a>.
+        Professional experience building Python backend systems in production.
     </p>
     <div class="timeline">
         {% for e in exp %}
@@ -77,10 +76,7 @@
 <section class="section reveal" id="projects">
     <h2 class="section-title">Featured Projects</h2>
     <p class="section-sub">
-        The strongest work first. The two live ones —
-        <a href="https://python-arcade-games.onrender.com/" target="_blank" rel="noopener">the arcade</a>
-        and <a href="{{ url_for('pages.project_detail', slug='roadmap') }}">the backend lab</a> — are worth
-        clicking through; the case-study links tell you exactly what each one proves.
+        Featured projects from the backend lab, shown with their live case studies.
         All repos are under <a href="{{ github }}" target="_blank" rel="noopener">github.com/Prithu-Nagar</a>.
     </p>
     <div class="projects-grid">
@@ -95,8 +91,8 @@
 <section class="section reveal" id="highlights">
     <h2 class="section-title">Engineering Highlights</h2>
     <p class="section-sub">
-        Numbers I can actually defend — each one points at evidence you can inspect
-        in the repositories or the résumé.
+        Measured facts from the repositories and the résumé — each one points at
+        evidence you can inspect directly.
     </p>
     <div class="highlights-grid">
         {% for h in highlights %}
@@ -113,8 +109,7 @@
 <section class="section reveal" id="skills">
     <h2 class="section-title">Technical Expertise</h2>
     <p class="section-sub">
-        Grouped by what I actually use them for — no percentage bars, because a number
-        on a bar is a claim. The skill list is the claim; the repos are the evidence.
+        Grouped by what I actually use them for. The skill list is the claim; the repos are the evidence.
     </p>
     <div class="skill-groups">
         {% for g in skill_groups %}
@@ -187,8 +182,7 @@
     <h2 class="section-title">Let's Talk Engineering</h2>
     <p class="section-sub">
         A role, a project idea, or a question about anything on this site.
-        <a href="{{ url_for('pages.contact') }}">The form goes straight into this app's database</a> —
-        no mailing list, no analytics, no third parties.
+        <a href="{{ url_for('pages.contact') }}">The form goes straight into this app's database</a>.
     </p>
     <div class="hero-actions">
         <a class="btn btn-primary" href="{{ url_for('pages.contact') }}">Get in touch</a>

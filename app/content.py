@@ -103,7 +103,7 @@ SKILL_GROUPS = [
             "REST APIs",
             "Authentication (JWT, sessions)",
         ],
-        "note": "Three backend frameworks in production-shaped code, not just tutorials.",
+        "note": "Each used in a scoped project with tests and design docs.",
     },
     {
         "group": "Databases",
@@ -120,7 +120,7 @@ SKILL_GROUPS = [
             "Render",
             "System administration basics",
         ],
-        "note": "Pipelines I've owned in enterprise environments, not just defined them.",
+        "note": "Pipelines owned and operated in enterprise environments.",
     },
     {
         "group": "Applied AI & Data",
@@ -171,7 +171,7 @@ HIGHLIGHTS = [
     {
         "stat": "8",
         "label": "Scoped backend projects",
-        "detail": "Release-audited READY and tagged v1.0-portfolio, each with honest limitation notes.",
+        "detail": "Eight scoped backend projects, release-audited and tagged v1.0-portfolio.",
         "ref": "roadmap",
     },
 ]
@@ -179,11 +179,10 @@ HIGHLIGHTS = [
 # ---------------------------------------------------------------- about
 
 ABOUT = [
-    "I'm a Python backend engineer. My day job is enterprise-scale: migrating "
+    "I'm a Python backend engineer. My day job is migrating "
     "50+ internal services at Accenture, owning the parsers and the CI/CD "
-    "pipelines around them. My public work is the opposite of a CV bullet — "
-    "a 90-day lab of eight scoped backend projects, live CI, and a written "
-    "release audit.",
+    "pipelines around them. My public work is a scoped backend lab: eight "
+    "projects, live CI, and a written release audit.",
     "I care about the boring parts that make software reliable: tests that "
     "actually run, clean-clone builds, honest documentation of what a "
     "system cannot do. If the repo doesn't prove it, I don't claim it.",
