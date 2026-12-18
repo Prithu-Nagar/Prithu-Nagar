@@ -294,7 +294,7 @@ PROJECTS = [
         # Case study redirects to each project's README on GitHub
         "case_redirect": {
             "chatty-rooms": {
-                "live": "https://chatty-rooms.example.com",
+                "live": "https://chatty-rooms.onrender.com",
                 "note": "A real-time web chat application with persistent chat rooms, user authentication, and SQLite-based message history.",
                 "readme": "https://github.com/Prithu-Nagar/backend-engineer-roadmap/blob/main/projects/chatty-rooms/README.md",
             },

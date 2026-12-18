@@ -86,21 +86,32 @@
 
 /* ---------- Live service status dot (arcade on Render) ---------- */
 (function () {
-  var markers = document.querySelectorAll('[data-healthz]');
+  var markers = document.querySelectorAll('[data-health]');
   if (!markers.length) return;
 
   markers.forEach(function (marker) {
-    var url = marker.dataset.healthz;
+    var url = marker.dataset.health;
     var dot = marker.querySelector('.status-dot');
     var text = marker.querySelector('.status-text');
+
+    function markOk() {
+      dot && dot.classList.add('ok');
+      text && (text.textContent = 'live on Render');
+    }
+
+    function markDown() {
+      dot && dot.classList.add('down');
+      text && (text.textContent = 'render down (cold start?)');
+    }
+
     fetch(url, { mode: 'no-cors' })
-      .then(function () {
-        dot && dot.classList.add('ok');
-        text && (text.textContent = 'live on Render');
-      })
-      .catch(function () {
-        dot && dot.classList.add('down');
-        text && (text.textContent = 'render down (cold start?)');
-      });
+      .then(
+        markOk,
+        function () {
+          setTimeout(function () {
+            fetch(url, { mode: 'no-cors' }).then(markOk, markDown);
+          }, 8000);
+        },
+      );
   });
 })();

@@ -21,7 +21,7 @@
             deployed behind gunicorn on Render.
         </p>
         <div class="hero-actions">
-            <a class="btn btn-primary" href="{{ url_for('static', filename='Prithu_Nagar-Resume.pdf') }}" target="_blank" rel="noopener">Download Resume</a>
+            <a class="btn btn-primary" href="{{ url_for('static', filename='Prithu_Nagar_Resume.pdf') }}" target="_blank" rel="noopener">Download Resume</a>
             <a class="btn" href="{{ url_for('pages.projects_page') }}">View Projects</a>
             <a class="btn btn-ghost" href="{{ github }}" target="_blank" rel="noopener">GitHub ↗</a>
             <a class="btn btn-ghost" href="{{ linkedin }}" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -139,6 +139,7 @@
                 <p class="edu-school">{{ d.school }}</p>
                 <p class="edu-detail">{{ d.detail }}</p>
                 {% if d.link %}<a class="edu-link" href="{{ d.link }}" target="_blank" rel="noopener">e-portfolio ↗</a>{% endif %}
+                {% if d.link2 %}<a class="edu-link" href="{{ d.link2 }}" target="_blank" rel="noopener">e-portfolio2 ↗</a>{% endif %}
             </div>
             {% endfor %}
         </div>

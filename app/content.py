@@ -68,10 +68,11 @@ EXPERIENCE = [
 EDUCATION = [
     {
         "degree": "PG Data Science",
-        "school": "IIIT Hyderabad (via upGrad)",
+        "school": "IIIT Hyderabad",
         "period": "Graduated May 2024",
         "detail": "Post-graduate program; course deliverables published on the public e-portfolios linked on the Projects page.",
         "link": "https://www.mygreatlearning.com/eportfolio/prithu-nagar",
+        "link2": "https://www.mygreatlearning.com/eportfolio/prithu-nagar2",
     },
     {
         "degree": "B.Tech, Computer Science & Engineering",
