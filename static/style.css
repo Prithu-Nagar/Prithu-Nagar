@@ -82,6 +82,9 @@ code{font-family:var(--font-mono);font-size:.85em;background:var(--surface-2);pa
 }
 .theme-toggle:hover{border-color:var(--accent);transform:scale(1.06)}
 
+/* ---------- Mobile nav toggle (hidden on wide screens) ---------- */
+.nav-toggle{display:none}
+
 /* ---------- Accessibility ---------- */
 .skip-link{
   position:absolute;top:-48px;left:16px;z-index:100;
@@ -268,12 +271,26 @@ code{font-family:var(--font-mono);font-size:.85em;background:var(--surface-2);pa
   font-family:var(--font-mono);font-size:.75rem;padding:4px 10px;border-radius:999px;
   background:var(--surface-2);border:1px solid var(--border);color:var(--muted);
 }
+.chip-link{text-decoration:none;color:var(--muted);display:inline-block}
+.chip-link:hover{border-color:var(--accent);color:var(--accent)}
+.chip-active{border-color:var(--accent);color:var(--accent);font-weight:600}
+.blog-tags{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.tag-filter{margin-top:22px;display:grid;gap:8px}
+.tag-filter-label{font-size:.85rem;font-weight:600;color:var(--muted)}
 .card-links{display:flex;gap:14px;margin-top:auto;flex-wrap:wrap;align-items:center}
 .card-link{font-weight:600;font-size:.92rem}
 .card-link-case{color:var(--accent-2)}
 .card-link-live{color:var(--accent);border-bottom:1px dashed color-mix(in srgb, var(--accent) 50%, transparent);padding-bottom:2px}
 .ci-badge{height:20px}
 .private-note{font-size:.8rem;color:var(--muted);font-style:italic}
+
+/* ---------- Optional project screenshots (renders only when data exists) ---------- */
+.project-screens{display:grid;gap:10px;margin:18px 0}
+.screens-label{font-size:.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.screens-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.screen{margin:0;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.screen img{display:block;width:100%;height:auto}
+.screen figcaption{padding:8px 12px;font-size:.8rem;color:var(--muted)}
 
 /* ---------- Roadmap index (project detail with case_redirect) ---------- */
 .roadmap-grid{
@@ -400,6 +417,20 @@ code{font-family:var(--font-mono);font-size:.85em;background:var(--surface-2);pa
 
 /* ---------- Responsive ---------- */
 @media (max-width:768px){
+  .nav-toggle{
+    display:grid;place-items:center;
+    width:38px;height:38px;font-size:1rem;cursor:pointer;
+    background:var(--surface-2);border:1px solid var(--border);color:var(--text);
+    border-radius:999px;
+  }
+  .site-nav{
+    flex-basis:100%;order:3;
+    display:none;flex-direction:column;align-items:stretch;gap:2px;
+    padding:8px 0 4px;
+  }
+  .site-nav.open{display:flex}
+  .site-nav a{padding:9px 12px}
+  .site-nav a.nav-social{border:none}
   .hero{grid-template-columns:1fr;padding:56px 20px 36px;gap:36px;text-align:center}
   .hero-pic{order:-1;justify-self:center}
   .hero-pic img{width:190px;height:190px}

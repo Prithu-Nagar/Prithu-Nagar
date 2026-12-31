@@ -24,6 +24,24 @@
   icon(root.getAttribute('data-theme') || 'dark');
 })();
 
+/* ---------- Mobile nav toggle ---------- */
+(function () {
+  var btn = document.getElementById('nav-toggle');
+  var nav = document.getElementById('site-nav');
+  if (!btn || !nav) return;
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  // Close the menu when a link is chosen (mobile).
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a') && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
+
 /* ---------- Scroll reveal ---------- */
 (function () {
   var els = document.querySelectorAll('.reveal');

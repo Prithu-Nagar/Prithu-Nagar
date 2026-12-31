@@ -13,7 +13,8 @@
         you provide.
     </p>
 
-    <form class="contact-form reveal" method="post" novalidate>
+    <form class="contact-form reveal" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="field">
             <label for="name">Name</label>
             <input type="text" id="name" name="name" autocomplete="name" required value="{{ request.form.get('name', '') }}">

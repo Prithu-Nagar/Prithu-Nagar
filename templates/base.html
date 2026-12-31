@@ -14,14 +14,7 @@
     <meta property="og:site_name" content="Prithu Nagar">
     <meta name="twitter:card" content="summary">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <script>
-        // Set theme before paint to avoid a flash of the wrong mode.
-        (function () {
-            var t = localStorage.getItem('pn-theme');
-            if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', t);
-        })();
-    </script>
+    <script src="{{ url_for('static', filename='theme.js') }}"></script>
     {% block head %}{% endblock %}
 </head>
 <body>
@@ -29,8 +22,14 @@
     <header class="site-header">
         <div class="header-inner">
             <a class="logo" href="{{ url_for('pages.index') }}">Prithu<span>.</span></a>
-            <nav class="site-nav" aria-label="Primary">
+            <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">
+                <span aria-hidden="true">☰</span>
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Primary">
                 <a href="{{ url_for('pages.index') }}" {% if active == 'home' %}aria-current="page"{% endif %}>Home</a>
+                <a href="{{ url_for('pages.about') }}" {% if active == 'about' %}aria-current="page"{% endif %}>About</a>
+                <a href="{{ url_for('pages.skills') }}" {% if active == 'skills' %}aria-current="page"{% endif %}>Skills</a>
+                <a href="{{ url_for('pages.experience') }}" {% if active == 'experience' %}aria-current="page"{% endif %}>Experience</a>
                 <a href="{{ url_for('pages.projects_page') }}" {% if active == 'projects' %}aria-current="page"{% endif %}>Projects</a>
                 <a href="{{ url_for('pages.blog') }}" {% if active == 'blog' %}aria-current="page"{% endif %}>Writing</a>
                 <a href="{{ url_for('pages.contact') }}" {% if active == 'contact' %}aria-current="page"{% endif %}>Contact</a>
@@ -63,6 +62,9 @@
             <a href="{{ linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
             <a href="{{ x }}" target="_blank" rel="noopener">X</a>
             <a href="{{ linktree }}" target="_blank" rel="noopener">Linktree</a>
+            <a href="{{ url_for('pages.about') }}">About</a>
+            <a href="{{ url_for('pages.skills') }}">Skills</a>
+            <a href="{{ url_for('pages.experience') }}">Experience</a>
             <a href="{{ url_for('pages.projects_page') }}">Projects</a>
             <a href="{{ url_for('pages.blog') }}">Writing</a>
             <a href="{{ url_for('pages.contact') }}">Contact</a>

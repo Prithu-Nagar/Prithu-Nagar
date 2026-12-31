@@ -9,6 +9,8 @@ Case-study content is kept in this module so the JSON API and the HTML
 pages always agree.
 """
 
+from typing import cast
+
 GITHUB = "https://github.com/Prithu-Nagar"
 
 PROJECTS = [
@@ -34,7 +36,14 @@ PROJECTS = [
             "Ships tested — pytest suite, Ruff lint, mypy type checks, GitHub Actions CI; single-file builds via PyInstaller",
             "Cross-platform — Windows 10/11, macOS 12+, Linux; Python 3.10–3.13",
         ],
-        "stack": ["Python", "Web Speech API", "pyttsx3", "psutil", "SQLite", "pytest · Ruff · mypy"],
+        "stack": [
+            "Python",
+            "Web Speech API",
+            "pyttsx3",
+            "psutil",
+            "SQLite",
+            "pytest · Ruff · mypy",
+        ],
         "repo": f"{GITHUB}/AURA",
         "public": False,
         "live": None,
@@ -62,12 +71,30 @@ PROJECTS = [
             "architecture": {
                 "title": "Voice pipeline",
                 "steps": [
-                    ("Voice input", "Microphone audio captured in the browser via the Web Speech API"),
-                    ("Speech recognition", "Browser-side STT produces text; nothing is sent to a server"),
-                    ("Intent / command routing", "Whitelisted command router matches intents (timer, note, search, system query)"),
-                    ("Application logic", "psutil for system stats, SQLite for memory, OS calls for app launchers"),
-                    ("Response generation", "Result formatted for spoken or written reply"),
-                    ("Speech output", "pyttsx3 speaks the reply locally; text mode shows it instead"),
+                    (
+                        "Voice input",
+                        "Microphone audio captured in the browser via the Web Speech API",
+                    ),
+                    (
+                        "Speech recognition",
+                        "Browser-side STT produces text; nothing is sent to a server",
+                    ),
+                    (
+                        "Intent / command routing",
+                        "Whitelisted command router matches intents (timer, note, search, system query)",
+                    ),
+                    (
+                        "Application logic",
+                        "psutil for system stats, SQLite for memory, OS calls for app launchers",
+                    ),
+                    (
+                        "Response generation",
+                        "Result formatted for spoken or written reply",
+                    ),
+                    (
+                        "Speech output",
+                        "pyttsx3 speaks the reply locally; text mode shows it instead",
+                    ),
                 ],
                 "note": (
                     "All stages run on the local machine; the only network calls are "
@@ -148,11 +175,26 @@ PROJECTS = [
             "architecture": {
                 "title": "Request and game-state flow",
                 "steps": [
-                    ("Player", "Browser submits a move (letter, word, or RPS pick) for a room code"),
-                    ("Flask routes", "Endpoint resolves the room; the game module loads the room's state"),
-                    ("Game logic", "Move validated against authoritative server state (legal? turn? already won?)"),
-                    ("Room state", "In-memory room object holds players, board, status — the single source of truth"),
-                    ("Response", "Server-computed result and updated board returned; the browser re-renders"),
+                    (
+                        "Player",
+                        "Browser submits a move (letter, word, or RPS pick) for a room code",
+                    ),
+                    (
+                        "Flask routes",
+                        "Endpoint resolves the room; the game module loads the room's state",
+                    ),
+                    (
+                        "Game logic",
+                        "Move validated against authoritative server state (legal? turn? already won?)",
+                    ),
+                    (
+                        "Room state",
+                        "In-memory room object holds players, board, status — the single source of truth",
+                    ),
+                    (
+                        "Response",
+                        "Server-computed result and updated board returned; the browser re-renders",
+                    ),
                 ],
                 "note": (
                     "No WebSockets, no background workers, no external state store — the "
@@ -209,21 +251,27 @@ PROJECTS = [
             "Public day-by-day log through Day 90 — DSA fundamentals → backend → databases & distributed systems → system design & LLD → interview prep",
             "System-design HLDs written alongside each project — URL Shortener, Rate Limiter, Notification System, Chat, News Feed",
             "Eight scoped projects, each a standalone codebase with its own README, tests and honest limitation notes (below)",
-            "Release audit (2026-12-07) — all 8 verified READY, tagged v1.0-portfolio: clean-clone CI on Python 3.12 & 3.14 (236 tests), plus live Redis and live PostgreSQL integration checks",
+            "Release audit — all 8 verified: clean-clone CI on Python 3.12 & 3.14 (236 tests), plus live Redis and live PostgreSQL integration checks",
             "Interview-prep phase — mock interviews, timed assessments, resume-bullet drafts tied to verifiable code",
             "GitHub Actions CI across the monorepo",
         ],
         "sub_projects": [
             {"name": "Task Manager REST API", "tech": "Flask + JWT · primary capstone"},
-            {"name": "URL Shortener", "tech": "Django/DRF vs FastAPI · HLD design docs"},
+            {
+                "name": "URL Shortener",
+                "tech": "Django/DRF vs FastAPI · HLD design docs",
+            },
             {"name": "Expense Tracker", "tech": "FastAPI + SQLAlchemy + Redis"},
             {"name": "RAG / Agent Prototype", "tech": "LangChain retrieval + agents"},
             {"name": "Rate Limiter", "tech": "Token bucket · Redis Lua"},
             {"name": "Notification System", "tech": "Outbox + worker/queue pattern"},
-            {"name": "Chat Application", "tech": "WebSocket rooms · cursor-based history"},
+            {
+                "name": "Chat Application",
+                "tech": "WebSocket rooms · cursor-based history",
+            },
             {"name": "News Feed", "tech": "Cursor pagination · fan-out strategies"},
         ],
-        "status": "All 8 projects verified READY (2026-12-07) — tagged v1.0-portfolio: clean-clone CI on Python 3.12 & 3.14, 236 tests, live Redis + live PostgreSQL checks. The RAG live-OpenAI path is kept out of acceptance scope.",
+        "status": "All 8 projects verified: clean-clone CI on Python 3.12 & 3.14, 236 tests, live Redis + live PostgreSQL checks. The RAG live-OpenAI path is kept out of acceptance scope.",
         "stack": ["Flask", "Django", "FastAPI", "SQL", "Redis", "GitHub Actions"],
         "repo": f"{GITHUB}/backend-engineer-roadmap",
         "ci_badge": "https://img.shields.io/github/actions/workflow/status/Prithu-Nagar/backend-engineer-roadmap/ci.yml",
@@ -252,12 +300,30 @@ PROJECTS = [
             "architecture": {
                 "title": "How the lab is organized",
                 "steps": [
-                    ("Day-by-day log", "Public log through Day 90 — decisions, dead-ends and fixes, honestly written"),
-                    ("Eight projects", "Each a standalone codebase with its own README, tests and limitation notes"),
-                    ("System-design HLDs", "Design docs written alongside each project (URL Shortener, Rate Limiter, Chat, News Feed, Notification)"),
-                    ("CI matrix", "GitHub Actions runs the whole monorepo on Python 3.12 and 3.14 — 236 tests"),
-                    ("Integration checks", "Live Redis and live PostgreSQL checks in CI, plus clean-clone builds"),
-                    ("Release audit", "Written audit (2026-12-07, READY, v1.0-portfolio) recording which evidence each project met"),
+                    (
+                        "Day-by-day log",
+                        "Public log through Day 90 — decisions, dead-ends and fixes, honestly written",
+                    ),
+                    (
+                        "Eight projects",
+                        "Each a standalone codebase with its own README, tests and limitation notes",
+                    ),
+                    (
+                        "System-design HLDs",
+                        "Design docs written alongside each project (URL Shortener, Rate Limiter, Chat, News Feed, Notification)",
+                    ),
+                    (
+                        "CI matrix",
+                        "GitHub Actions runs the whole monorepo on Python 3.12 and 3.14 — 236 tests",
+                    ),
+                    (
+                        "Integration checks",
+                        "Live Redis and live PostgreSQL checks in CI, plus clean-clone builds",
+                    ),
+                    (
+                        "Release audit",
+                        "Written audit recording which evidence each project met",
+                    ),
                 ],
                 "note": (
                     "'MVP verified' in the repo's release audit describes the recorded "
@@ -273,8 +339,7 @@ PROJECTS = [
             "testing": (
                 "The whole lab runs as a CI test suite: 236 tests on Python 3.12 and 3.14, "
                 "clean-clone builds, and live Redis/PostgreSQL integration checks. The "
-                "release audit (2026-12-07) records all eight projects as READY, tagged "
-                "v1.0-portfolio."
+                "release audit records all eight projects."
             ),
             "deployment": (
                 "The roadmap itself is a public repository — the 'deployment' is the CI "
@@ -455,6 +520,7 @@ def project_count() -> int:
     """
     total = 0
     for p in PROJECTS:
-        total += len(p.get("sub_projects") or [])
+        sub_projects = p.get("sub_projects") or []
+        total += len(cast(list, sub_projects))
         total += 1 if p.get("count_self", True) else 0
     return total

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}500 — Prithu Nagar{% endblock %}
+
+{% block content %}
+<main class="notfound">
+    <div class="big">500</div>
+    <h2 class="section-title" style="text-align:center">Something broke on my side</h2>
+    <p>The server logged the error and rolled back any in-flight write. If it keeps happening,
+    the <a href="/health">health endpoint</a> will say whether the database is reachable.</p>
+    <a class="btn btn-primary" href="{{ url_for('pages.index') }}">Back to home</a>
+</main>
+{% endblock %}

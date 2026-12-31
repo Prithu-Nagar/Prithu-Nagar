@@ -21,6 +21,20 @@
         <p class="project-tagline">{{ project.tagline }}</p>
     </header>
 
+    {% if project.screenshots %}
+    <div class="project-screens">
+        <div class="screens-label">Screenshots</div>
+        <div class="screens-grid">
+            {% for s in project.screenshots %}
+            <figure class="screen">
+                <img src="{{ s.src }}" alt="{{ s.alt or project.name ~ ' screenshot' }}" loading="lazy">
+                {% if s.caption %}<figcaption>{{ s.caption }}</figcaption>{% endif %}
+            </figure>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
     <div class="case-grid">
         {% if has_case %}
         <section class="case-section">

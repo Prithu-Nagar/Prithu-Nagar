@@ -17,6 +17,9 @@
         {% for p in posts %}
         <article class="blog-item reveal">
             <span class="badge badge-neutral blog-cat">{{ p.category }}</span>
+            {% if p.tags %}
+            <span class="blog-tags">{% for t in p.tags %}<a class="chip chip-link" href="{{ url_for('pages.blog', tag=t) }}">{{ t }}</a>{% endfor %}</span>
+            {% endif %}
             <h3><a href="{{ url_for('pages.post', slug=p.slug) }}">{{ p.title }}</a></h3>
             <p class="blog-meta">{{ p.created_at|timeago }} · {{ p.content|reading_time }} min read</p>
         </article>
@@ -24,6 +27,23 @@
     </div>
     {% else %}
     <p class="form-note">No posts yet — the database is empty on this instance.</p>
+    {% endif %}
+
+    {% if all_tags %}
+    <div class="tag-filter">
+        <span class="tag-filter-label">Filter by tag:</span>
+        <div class="chips">
+            {% if active_tag %}
+            <a class="chip chip-link chip-active" href="{{ url_for('pages.blog') }}">✕ clear</a>
+            {% endif %}
+            {% for t in all_tags %}
+            <a class="chip chip-link{% if t == active_tag %} chip-active{% endif %}" href="{{ url_for('pages.blog', tag=t) }}">{{ t }}</a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+    {% if active_tag %}
+    <a class="section-link" href="{{ url_for('pages.blog') }}">← showing only “{{ active_tag }}” — clear filter</a>
     {% endif %}
 </section>
 {% endblock %}

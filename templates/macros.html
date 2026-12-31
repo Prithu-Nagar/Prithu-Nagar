@@ -17,6 +17,23 @@
     <p class="project-tagline">{{ p.tagline }}</p>
     {% if not compact %}<p class="project-desc">{{ p.description }}</p>{% endif %}
 
+    {# Screenshot block is optional: renders only when the project data
+       carries `screenshots` (a list of {src, alt, caption?}). Kept out of
+       the data until real captures exist — no placeholders. #}
+    {% if p.screenshots %}
+    <div class="project-screens">
+        <div class="screens-label">Screenshots</div>
+        <div class="screens-grid">
+            {% for s in p.screenshots %}
+            <figure class="screen">
+                <img src="{{ s.src }}" alt="{{ s.alt or p.name ~ ' screenshot' }}" loading="lazy">
+                {% if s.caption %}<figcaption>{{ s.caption }}</figcaption>{% endif %}
+            </figure>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
     {% if not compact %}
     <ul class="feature-list">
         {% for f in p.features %}<li>{{ f }}</li>{% endfor %}

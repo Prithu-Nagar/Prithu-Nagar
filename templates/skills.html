@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Technical Skills — Prithu Nagar{% endblock %}
+{% block description %}Prithu Nagar's technical skills: Python backend, databases, DevOps, applied AI, and testing practice — each group annotated with where the evidence lives.{% endblock %}
+{% block canonical %}/skills{% endblock %}
+{% block og_url %}/skills{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h2 class="section-title">Technical Skills</h2>
+    <p class="section-sub">
+        Grouped by what I actually use them for. The skill list is the claim; the
+        repositories are the evidence — each group's note says where to check.
+    </p>
+
+    <div class="skill-groups">
+        {% for g in skill_groups %}
+        <div class="skill-group">
+            <h3 class="skill-group-title">{{ g.group }}</h3>
+            <div class="chips">
+                {% for item in g.skills %}<span class="chip">{{ item }}</span>{% endfor %}
+            </div>
+            <p class="skill-group-note">{{ g.note }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="hero-actions">
+        <a class="btn" href="{{ url_for('pages.projects_page') }}">See these in the projects</a>
+        <a class="btn btn-ghost" href="{{ url_for('pages.blog') }}">Read the write-ups</a>
+    </div>
+</section>
+{% endblock %}

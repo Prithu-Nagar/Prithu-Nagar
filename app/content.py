@@ -4,7 +4,6 @@ engineering highlights.
 Everything here is drawn from the resume or the repositories linked on the
 site; nothing is invented. If a fact can't be verified, it isn't here.
 """
-from .projects import featured_projects
 
 # ---------------------------------------------------------------- experience
 
@@ -26,7 +25,14 @@ EXPERIENCE = [
             "Owns Jenkins and Docker-based CI/CD pipelines, plus the integration and stability test suites that gate parser releases.",
             "Drives issue resolution end-to-end with Buganizer — root-cause analysis, debugging, and production-readiness checks — with cross-team coordination and minimal service disruption.",
         ],
-        "tags": ["Python", "Enterprise Migration", "Jenkins", "Docker", "CI/CD", "CBN Parsers"],
+        "tags": [
+            "Python",
+            "Enterprise Migration",
+            "Jenkins",
+            "Docker",
+            "CI/CD",
+            "CBN Parsers",
+        ],
     },
     {
         "role": "DevOps / Backend Intern",
@@ -85,10 +91,16 @@ EDUCATION = [
 
 CERTIFICATIONS = [
     {"name": "Generative AI Leader", "issuer": "Google", "year": "2024"},
-    {"name": "Neural Networks and Deep Learning", "issuer": "DeepLearning.AI / Coursera"},
+    {
+        "name": "Neural Networks and Deep Learning",
+        "issuer": "DeepLearning.AI / Coursera",
+    },
     {"name": "Crash Course on Python", "issuer": "Google / Coursera"},
     {"name": "C for Everyone", "issuer": "University of Texas at Austin / Coursera"},
-    {"name": "Other coursework — NumPy, Data Collection, Cyber Security", "issuer": "Coursera / edX"},
+    {
+        "name": "Other coursework — NumPy, Data Collection, Cyber Security",
+        "issuer": "Coursera / edX",
+    },
 ]
 
 # ---------------------------------------------------------------- skills
@@ -172,7 +184,7 @@ HIGHLIGHTS = [
     {
         "stat": "8",
         "label": "Scoped backend projects",
-        "detail": "Eight scoped backend projects, release-audited and tagged v1.0-portfolio.",
+        "detail": "Eight scoped backend projects, release-audited.",
         "ref": "roadmap",
     },
 ]
@@ -180,11 +192,15 @@ HIGHLIGHTS = [
 # ---------------------------------------------------------------- about
 
 ABOUT = [
-    "I'm a Python backend engineer. My day job is migrating "
-    "50+ internal services at Accenture, owning the parsers and the CI/CD "
-    "pipelines around them. My public work is a scoped backend lab: eight "
-    "projects, live CI, and a written release audit.",
-    "I care about the boring parts that make software reliable: tests that "
-    "actually run, clean-clone builds, honest documentation of what a "
-    "system cannot do. If the repo doesn't prove it, I don't claim it.",
+    (
+        "I'm a Python backend engineer. My day job is migrating "
+        "50+ internal services at Accenture, owning the parsers and the CI/CD "
+        "pipelines around them. My public work is a scoped backend lab: eight "
+        "projects, live CI, and a written release audit."
+    ),
+    (
+        "I care about the boring parts that make software reliable: tests that "
+        "actually run, clean-clone builds, honest documentation of what a "
+        "system cannot do. If the repo doesn't prove it, I don't claim it."
+    ),
 ]

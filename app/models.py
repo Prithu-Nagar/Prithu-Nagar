@@ -1,9 +1,23 @@
 """SQLAlchemy models for the portfolio (blog + contact inbox)."""
-from datetime import datetime, timedelta
+
+from datetime import UTC, datetime, timedelta
 
 from flask_sqlalchemy import SQLAlchemy
 
 db = SQLAlchemy()
+
+
+# Editorial tags for the blog, keyed by post slug. Kept as data (not a DB
+# column) so a fresh deploy needs no migration and a redeploy of updated
+# articles keeps working.
+POST_TAGS = {
+    "backend-roadmap-lessons": ["Backend", "Career", "Lessons Learned"],
+    "local-first-voice-pipeline": ["AURA", "AI", "Privacy", "Python"],
+    "authoritative-multiplayer-flask": ["Flask", "Gaming", "WebSockets"],
+    "flask-portfolio-redesign": ["Flask", "Portfolio"],
+    "flask-vs-fastapi": ["Flask", "FastAPI", "Comparison", "Backend"],
+    "understanding-jwt": ["Auth", "JWT", "Security", "Backend"],
+}
 
 
 # Editorial categories for the Technical Writing section, keyed by post
@@ -14,17 +28,23 @@ POST_CATEGORIES = {
     "local-first-voice-pipeline": "Applied GenAI",
     "backend-roadmap-lessons": "Engineering Lessons",
     "flask-portfolio-redesign": "Backend Engineering",
+    "flask-vs-fastapi": "Backend Engineering",
+    "understanding-jwt": "Backend Engineering",
 }
 
 
-class Post(db.Model):
+# Use db.Model which is dynamically created by SQLAlchemy
+# db.Model is set after init_app, mypy cannot resolve it at module level
+class Post(db.Model):  # type: ignore[name-defined]
     __tablename__ = "posts"
 
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(200), nullable=False)
     slug = db.Column(db.String(200), unique=True, nullable=False, index=True)
     content = db.Column(db.Text, nullable=False)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+    created_at = db.Column(
+        db.DateTime, default=lambda: datetime.now(UTC), nullable=False
+    )
 
     # Editorial category for the Technical Writing section, assigned by slug
     # so no schema migration is needed on deployed instances (their SQLite
@@ -34,17 +54,24 @@ class Post(db.Model):
     def category(self) -> str:
         return POST_CATEGORIES.get(self.slug, "Engineering Notes")
 
+    # Editorial tags for the blog, assigned by slug so no schema migration
+    # is needed on deployed instances.
+    @property
+    def tags(self) -> list[str]:
+        return POST_TAGS.get(self.slug, [])
+
     def to_dict(self):
         return {
             "title": self.title,
             "slug": self.slug,
             "category": self.category,
+            "tags": self.tags,
             "url": f"/blog/{self.slug}",
             "created_at": self.created_at.isoformat() + "Z",
         }
 
 
-class ContactMessage(db.Model):
+class ContactMessage(db.Model):  # type: ignore[name-defined]
     __tablename__ = "contact_messages"
 
     id = db.Column(db.Integer, primary_key=True)
@@ -53,10 +80,22 @@ class ContactMessage(db.Model):
     phone = db.Column(db.String(40), default="")
     is_project = db.Column(db.Boolean, default=False)
     message = db.Column(db.Text, nullable=False)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+    created_at = db.Column(
+        db.DateTime, default=lambda: datetime.now(UTC), nullable=False
+    )
+
+    def to_dict(self):
+        return {
+            "name": self.name,
+            "email": self.email,
+            "phone": self.phone,
+            "is_project": self.is_project,
+            "message": self.message,
+            "created_at": self.created_at.isoformat() + "Z",
+        }
 
 
-_NOW = datetime.utcnow()
+_NOW = datetime.now(UTC)
 
 _SEEDED_POSTS = [
     {
@@ -122,6 +161,37 @@ _SEEDED_POSTS = [
             "itself on first boot, so even a fresh deploy volume comes up populated."
         ),
     },
+    {
+        "title": "Flask vs FastAPI: When to Reach for Each",
+        "slug": "flask-vs-fastapi",
+        "created_at": _NOW - timedelta(days=14),
+        "content": (
+            "Flask and FastAPI solve overlapping problems but optimize for different "
+            "trade-offs. Flask is unopinionated and battle-tested; FastAPI gives you "
+            "automatic OpenAPI docs, Pydantic validation and async endpoints out of the box.\n\n"
+            "I reach for Flask when I want full control over the request lifecycle and a "
+            " shallow dependency tree. I reach for FastAPI when I'm building a JSON API that "
+            "needs schema validation, client SDKs or WebSocket support without pulling in a "
+            "dozen third-party packages.\n\n"
+            "Both run beautifully behind gunicorn on Render, and both have solid testing "
+            "stories — the real decision is about your team's familiarity and the shape of "
+            "the data you're shipping."
+        ),
+    },
+    {
+        "title": "Understanding JWT: Stateless Auth in Practice",
+        "slug": "understanding-jwt",
+        "created_at": _NOW - timedelta(days=7),
+        "content": (
+            "JSON Web Tokens let you authenticate API clients without server-side sessions. "
+            "The server signs a payload; the client sends it back on every request; the server "
+            "verifies the signature and trusts the claims. No session table, no lookup.\n\n"
+            "The catch is revocation: a signed token lives until it expires. Short lifetimes, "
+            "refresh-token rotation and a short-lived blocklist are the standard mitigations. "
+            "Always send tokens over HTTPS, store them in HttpOnly cookies when you can, and "
+            "never put secrets in the payload — it's base64, not encrypted."
+        ),
+    },
 ]
 
 
@@ -131,4 +201,17 @@ def seed_if_empty() -> None:
         return
     for p in _SEEDED_POSTS:
         db.session.add(Post(**p))
+    db.session.commit()
+
+
+def seed_missing_posts() -> None:
+    """Upsert built-in posts: insert missing ones, never overwrite existing rows.
+
+    Idempotent and safe to run on every boot — user-authored posts survive
+    re-seeding, and pre-existing slugs keep their content.
+    """
+    existing = {p.slug: p for p in Post.query.all()}
+    for p in _SEEDED_POSTS:
+        if p["slug"] not in existing:
+            db.session.add(Post(**p))
     db.session.commit()

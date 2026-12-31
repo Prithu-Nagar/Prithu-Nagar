@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}About Me — Prithu Nagar{% endblock %}
+{% block description %}About Prithu Nagar — Python backend engineer: enterprise migration work at Accenture and a public backend lab with CI.{% endblock %}
+{% block canonical %}/about{% endblock %}
+{% block og_url %}/about{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-sub">
+        The short version. The detail lives in the repositories — every fact on this
+        site has an artifact you can open.
+    </p>
+
+    <div class="case-grid">
+        <section class="case-section">
+            <h2>Who I am</h2>
+            {% for p in about_paras %}<p>{{ p }}</p>{% endfor %}
+        </section>
+
+        <section class="case-section">
+            <h2>How I work</h2>
+            <ul class="feature-list">
+                <li>Build first, read second — every scoped project has a written HLD and a release audit.</li>
+                <li>Tests that actually run in CI, including clean-clone builds.</li>
+                <li>Documentation states what a system <em>cannot</em> do, not just what it can.</li>
+                <li>If the repo doesn't prove it, it isn't claimed on this site.</li>
+            </ul>
+        </section>
+
+        <section class="case-section">
+            <h2>Engineering Highlights</h2>
+            <div class="highlights-grid">
+                {% for h in highlights %}
+                <div class="highlight">
+                    <span class="highlight-stat">{{ h.stat }}</span>
+                    <span class="highlight-label">{{ h.label }}</span>
+                    <span class="highlight-detail">{{ h.detail }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+
+    <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ url_for('pages.resume') }}" target="_blank">Download Resume</a>
+        <a class="btn" href="{{ url_for('pages.experience') }}">Experience &amp; Education</a>
+        <a class="btn btn-ghost" href="{{ url_for('pages.projects_page') }}">See the work</a>
+    </div>
+</section>
+{% endblock %}

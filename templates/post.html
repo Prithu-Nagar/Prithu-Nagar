@@ -9,6 +9,11 @@
 <article class="section post">
     <div class="post-meta">
         <span class="badge badge-neutral blog-cat">{{ post.category }}</span>
+        {% if post.tags %}
+        <span class="blog-tags">
+            {% for t in post.tags %}<a class="chip chip-link" href="{{ url_for('pages.blog', tag=t) }}">{{ t }}</a>{% endfor %}
+        </span>
+        {% endif %}
         <span>{{ post.created_at|timeago }}</span>
         <span>·</span>
         <span>{{ post.content|reading_time }} min read</span>

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Experience &amp; Education — Prithu Nagar{% endblock %}
+{% block description %}Prithu Nagar's professional experience — enterprise Python migration at Accenture, a fintech DevOps internship — plus education and certifications.{% endblock %}
+{% block canonical %}/experience{% endblock %}
+{% block og_url %}/experience{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h2 class="section-title">Experience</h2>
+    <p class="section-sub">
+        Professional work building Python backend systems in production.
+        Verified against the resume — nothing here is invented.
+    </p>
+
+    <div class="timeline">
+        {% for e in exp %}
+        <div class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-body">
+                <div class="timeline-head">
+                    <h3 class="timeline-role">{{ e.role }}</h3>
+                    <span class="timeline-period">{{ e.period }}</span>
+                </div>
+                <p class="timeline-org">
+                    {% if e.org_url %}<a href="{{ e.org_url }}" target="_blank" rel="noopener">{{ e.org }}</a>{% else %}{{ e.org }}{% endif %}
+                    <span class="timeline-where">{{ e.where }}</span>
+                    {% if e.current %}<span class="badge badge-live">Current</span>{% endif %}
+                </p>
+                <p class="timeline-summary">{{ e.summary }}</p>
+                <ul class="feature-list">
+                    {% for pt in e.points %}<li>{{ pt }}</li>{% endfor %}
+                </ul>
+                <div class="chips">
+                    {% for t in e.tags %}<span class="chip">{{ t }}</span>{% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Education &amp; Certifications</h2>
+    <div class="edu-grid">
+        <div class="edu-card">
+            <h3 class="edu-card-title">Education</h3>
+            {% for d in edu %}
+            <div class="edu-item">
+                <div class="edu-head">
+                    <strong>{{ d.degree }}</strong>
+                    <span class="edu-period">{{ d.period }}</span>
+                </div>
+                <p class="edu-school">{{ d.school }}</p>
+                <p class="edu-detail">{{ d.detail }}</p>
+                {% if d.link %}<a class="edu-link" href="{{ d.link }}" target="_blank" rel="noopener">e-portfolio ↗</a>{% endif %}
+                {% if d.link2 %}<a class="edu-link" href="{{ d.link2 }}" target="_blank" rel="noopener">e-portfolio2 ↗</a>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        <div class="edu-card">
+            <h3 class="edu-card-title">Certifications</h3>
+            <ul class="cert-list">
+                {% for c in certs %}
+                <li>
+                    <strong>{{ c.name }}</strong>
+                    <span class="cert-issuer">{{ c.issuer }}{% if c.year %} · {{ c.year }}{% endif %}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ url_for('pages.resume') }}" target="_blank">Download the full résumé</a>
+    </div>
+</section>
+{% endblock %}

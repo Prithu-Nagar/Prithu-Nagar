@@ -1,80 +1,91 @@
-# Prithu Nagar — Portfolio
+# Prithu Nagar
 
-A **dynamic Flask portfolio** — not a static site. Blog and contact messages live in
-SQLite (Flask-SQLAlchemy), the project catalog and editorial content (experience,
-education, skills, highlights) ship as a JSON API and static Python data, and the
-whole thing ships as a gunicorn web service.
+**Python Backend Engineer • AI Engineering Enthusiast**
 
-## What's inside
+I build production-oriented backend services, AI-powered applications, and scalable Python systems — with a focus on clean architecture, automated testing, and deployable infrastructure.
 
-| Route | What it does |
-|---|---|
-| `/` | Hero, stats, experience timeline, featured project cards, engineering highlights, skill groups, education & certifications, latest posts, contact CTA |
-| `/projects` | Full detail cards for all four projects |
-| `/projects/<slug>` | Technical case-study pages for the three projects that have one (AURA, Arcade, Backend Engineer Roadmap); 404 for the others |
-| `/blog` · `/blog/<slug>` | Technical Writing — posts are rows in the database, seeded on first boot (nav label is "Writing") |
-| `/contact` | "Let's Talk Engineering" form; validates and persists to the DB, confirms only after the save succeeds. No public inbox counts. |
-| `/api/posts` · `/api/projects` · `/api/stats` | JSON API — `/api/stats` returns project/post counts and stack only; it deliberately does not expose message counts |
-| `/robots.txt` · `/sitemap.xml` | Crawler rules (disallows `/api/stats`) and a sitemap generated from static pages, post slugs and case-study URLs |
-| `/health` | Service health endpoint (used by Render) |
+---
 
-### The four project cards on the site
+## 🔧 Technical Specialization
 
-- **[AURA](https://github.com/Prithu-Nagar/AURA)** *(private)* — local-first voice AI assistant (Web Speech API + pyttsx3 + psutil + SQLite memory).
-- **[Arcade Games](https://github.com/Prithu-Nagar/Arcade_Games)** *(private repo, public deploy)* — Flask browser arcade with multiplayer rooms. Live: <https://python-arcade-games.onrender.com/>
-- **[Backend Engineer Roadmap](https://github.com/Prithu-Nagar/backend-engineer-roadmap)** *(public)* — day-by-day DSA→GenAI roadmap with 8 scoped projects and CI.
-- **[IIIT-Hyderabad PG Projects](https://www.mygreatlearning.com/eportfolio/prithu-nagar)** *(e-portfolio)* and (https://www.mygreatlearning.com/eportfolio/prithu-nagar2)** *(e-portfolio-2)* — 10 graded course deliverables across two phases (OOP, DSA, DB, Flask/MySQL, H2O ML + Docker batch serving, Vagrant/AWS, MongoDB, MLflow), linked to the public learner e-portfolios.
+| Domain | Technologies |
+|--------|--------------|
+| **Backend APIs** | FastAPI, Flask, REST API design, JWT auth, multi-tenant SaaS architectures |
+| **AI / LLM Engineering** | RAG pipelines, semantic search, embedding stores, LLM provider abstraction (OpenAI, Anthropic, Ollama) |
+| **Data & Caching** | PostgreSQL, SQLAlchemy 2.x, Redis, Celery background workers |
+| **Infrastructure** | Docker (multi-stage), CI/CD (GitHub Actions), Render, health checks |
+| **Quality** | pytest, ruff, mypy, pre-commit, security audits (SECRET_KEY validation, placeholder detection) |
 
-Private repos are badged as private on the site; links work for anyone with access.
+---
 
-## Run locally
+## 🛠️ Technology Stack
 
-```bash
-python -m venv venv
-# Windows: venv\Scripts\activate   |   Linux/mac: source venv/bin/activate
-pip install -r requirements.txt
-flask --app app run      # dev server on :5000
-```
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=flat&logo=flask&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat&logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat&logo=github-actions&logoColor=white)
+![Celery](https://img.shields.io/badge/Celery-37814A?style=flat&logo=celery&logoColor=white)
 
-> The WSGI entrypoint lives in the `app` package (`app/__init__.py`), which
-> exposes the module-level `app` instance that gunicorn (`app:app`) loads.
-> Note: for the Flask CLI the target is just `app` (the package), **not**
-> `app.app` — `app.app` would be read as a submodule path (`app/app.py`).
+---
 
-The SQLite database is created and seeded automatically in `instance/portfolio.db`
-on first run (gitignored).
+## 🚀 Featured Projects
 
-The "Download CV" button links to `static/Prithu_Nagar_Resume.pdf`, the current
-resume. Regenerate it any time the CV data changes, keeping the same file name.
+| Project | Description | Stack | Status |
+|---------|-------------|-------|--------|
+| [**AURA**](https://github.com/Prithu-Nagar/AURA) | Privacy-first local voice assistant — browser STT, whitelisted command router, SQLite memory, local TTS. No cloud, no telemetry. | Python, Web Speech API, pyttsx3, psutil, SQLite, pytest, Ruff, mypy | 🔒 Private · 143 tests |
+| [**Arcade Games**](https://github.com/Prithu-Nagar/Arcade_Games) | Flask browser arcade with solo play and live multiplayer rooms — server owns state, clients can't cheat. | Flask, gunicorn, pytest, Render | 🔒 Private · Live demo |
+| [**Backend Engineer Roadmap**](https://github.com/Prithu-Nagar/backend-engineer-roadmap) | 90-day public engineering lab: 8 scoped projects, 236 CI tests, system-design HLDs, release audit. | Flask, Django, FastAPI, SQL, Redis, GitHub Actions | ✅ Public |
+| [**Portfolio**](https://prithu-nagar.onrender.com/) | This portfolio — Flask + SQLAlchemy + SQLite, JSON API, blog, contact form, health endpoint, CSP headers. | Flask, SQLAlchemy, SQLite, gunicorn, Docker | ✅ Public · [Source](https://github.com/Prithu-Nagar/Prithu-Nagar) |
 
-## Deploy (Render)
+---
 
-Add a **Web Service**:
+## 🧪 Currently Building
 
-- Root Directory: `projects/Prithu-Nagar` *(if deployed from the monorepo)* —
-  or the standalone `Prithu-Nagar` repo root
-- Build command: `pip install -r requirements.txt`
-- Start command: `gunicorn --bind 0.0.0.0:$PORT app:app`
-- Env var: `SECRET_KEY` (long random string; the app falls back to a dev value
-  locally but expects this in production)
-- (Repo ships `Procfile`, `runtime.txt` and `run.sh` for one-click style deploys too.)
+| Project | Focus | Status |
+|---------|-------|--------|
+| **SaaS Backend Platform** | Multi-tenant FastAPI + Celery + Redis, JWT auth, background workers, subscription billing | 🔨 In progress |
+| **Intelligent Document Assistant** | RAG pipeline with semantic search, reranking, LLM provider abstraction | 🔨 In progress |
+| **Distributed URL Shortener** | Horizontal scaling, consistent hashing, Redis cluster, analytics dashboard | 🔨 In progress |
+| **Real-time Chat Platform** | WebSocket rooms, cursor-based history, message persistence, presence | 🔨 In progress |
 
-**Live:** <https://prithu-nagar.onrender.com>
+---
 
-- **Keep it always awake:** Render's free instance sleeps after ~15 min of
-  idle. A UptimeRobot monitor pings `/health` every 5 min, so the portfolio
-  loads instantly instead of hitting a 20–45 s cold start. (Upgrading to a
-  paid Render instance would remove sleeps entirely.)
+## 📚 Currently Learning
 
-## Layout
+- Advanced system design & distributed systems (consensus, sharding, observability)
+- Production-grade RAG (reranking, evaluation frameworks, observability)
+- Kubernetes & cloud-native deployment patterns (Helm, Operators, GitOps)
+- Deeper LLM engineering (agents, tool use, evals, guardrails)
 
-```
-app/            Flask app factory, models, project catalog, editorial content, blueprints
-  projects.py   static project catalog (cards, sub-projects, case-study data) shared by HTML + API
-  content.py    experience, education, certifications, skill groups, highlights, about copy
-  routes/       pages.py (HTML routes incl. case studies, robots.txt, sitemap.xml) + api.py (JSON API)
-  __init__.py   also exposes the module-level `app` WSGI instance gunicorn loads (`app:app`)
-templates/      Jinja2 (base with theme toggle, one file per page, macros.html for cards, project.html for case studies)
-static/         style.css (dark + light themes), app.js (theme, reveal, counters, status),
-                prithu.jpeg, Prithu_Nagar_Resume.pdf (the live resume — regenerate when CV data changes)
-```
+---
+
+## 📫 Contact
+
+- **Email:** [prithunagar8@gmail.com](mailto:prithunagar8@gmail.com)
+- **Portfolio:** [prithu-nagar.onrender.com](https://prithu-nagar.onrender.com/)
+- **LinkedIn:** [linkedin.com/in/prithu-nagar](https://linkedin.com/in/prithu-nagar)
+- **GitHub:** [github.com/Prithu-Nagar](https://github.com/Prithu-Nagar)
+
+---
+
+## 📌 Suggested Pinned Repositories
+
+1. **backend-engineer-roadmap** — Public, 8 projects, 236 tests, CI matrix, release audit
+2. **Prithu-Nagar** — Portfolio source, Flask + SQLAlchemy, JSON API, Docker, health checks
+3. **AURA** — Local-first voice assistant, 143 tests, security-first architecture (make public or sanitized fork)
+4. **Arcade_Games** — Authoritative multiplayer on plain Flask, live demo on Render
+
+---
+
+## 🏷️ Recommended Profile Topics
+
+`python` `fastapi` `flask` `backend` `ai-engineering` `rag` `llm` `sqlalchemy` `redis` `docker` `github-actions` `system-design` `distributed-systems` `testing` `ci-cd`
+
+---
+
+## 💬 Profile Bio (160 chars)
+
+Python Backend Engineer building production APIs, RAG pipelines, and scalable systems. 8-project roadmap, 236 tests, CI-first. Open to backend + AI roles.

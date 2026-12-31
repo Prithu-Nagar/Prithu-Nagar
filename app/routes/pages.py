@@ -1,10 +1,26 @@
 """HTML page routes."""
-from flask import Blueprint, Response, abort, flash, redirect, render_template, request
 
-from .. import content, models
-from ..projects import PROJECTS, get_project, project_count
+import re
+
+from flask import (
+    Blueprint,
+    Response,
+    abort,
+    current_app,
+    flash,
+    redirect,
+    render_template,
+    request,
+    send_from_directory,
+)
+
+from .. import models
+from ..limiter import limiter
+from ..projects import PROJECTS, featured_projects, get_project, project_count
 
 pages = Blueprint("pages", __name__)
+
+EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$")
 
 ROBOTS_TXT = """\
 User-agent: *
@@ -25,7 +41,7 @@ def index():
     }
     return render_template(
         "index.html",
-        projects=content.featured_projects(),
+        projects=featured_projects(),
         all_projects=PROJECTS,
         posts=posts,
         stats=stats,
@@ -41,15 +57,31 @@ def projects_page():
 @pages.route("/projects/<slug>")
 def project_detail(slug):
     project = get_project(slug)
-    if project is None or (not project.get("case") and not project.get("case_redirect")):
+    if project is None or (
+        not project.get("case") and not project.get("case_redirect")
+    ):
         abort(404)
     return render_template("project.html", project=project, active="projects")
 
 
 @pages.route("/blog")
 def blog():
-    posts = models.Post.query.order_by(models.Post.created_at.desc()).all()
-    return render_template("blog.html", posts=posts, active="blog")
+    q = models.Post.query.order_by(models.Post.created_at.desc())
+    tag = request.args.get("tag", "").strip()
+    posts = q.all()
+    if tag:
+        # Tags live in the POST_TAGS data map (no DB column), so filtering
+        # happens here in Python — the same zero-migration pattern as
+        # categories. Unknown tags simply show an empty list.
+        posts = [p for p in posts if tag in p.tags]
+    all_tags = sorted({t for p in models.Post.query.all() for t in p.tags})
+    return render_template(
+        "blog.html",
+        posts=posts,
+        all_tags=all_tags,
+        active="blog",
+        active_tag=tag or None,
+    )
 
 
 @pages.route("/blog/<slug>")
@@ -58,7 +90,39 @@ def post(slug):
     return render_template("post.html", post=p, active="blog")
 
 
+@pages.route("/about")
+def about():
+    return render_template("about.html", active="about")
+
+
+@pages.route("/skills")
+def skills():
+    return render_template("skills.html", active="skills")
+
+
+@pages.route("/experience")
+def experience():
+    return render_template("experience.html", active="experience")
+
+
+_RESUME_FILE = "Prithu_Nagar_Resume.pdf"
+
+
+@pages.route("/resume")
+def resume():
+    """Serve the canonical resume PDF so pages can link /resume instead of a
+    static filename (one file, one source of truth)."""
+    return send_from_directory(
+        current_app.static_folder,
+        _RESUME_FILE,
+        as_attachment=True,
+        download_name="Prithu_Nagar_Resume.pdf",
+        mimetype="application/pdf",
+    )
+
+
 @pages.route("/contact", methods=["GET", "POST"])
+@limiter.limit("10 per hour", methods=["POST"])
 def contact():
     if request.method == "POST":
         name = request.form.get("name", "").strip()
@@ -68,12 +132,16 @@ def contact():
         is_project = "project" in request.form
 
         errors = []
-        if not name:
-            errors.append("Please tell me your name.")
-        if "@" not in email or "." not in email:
+        if not name or len(name) > 120:
+            errors.append("Please tell me your name (up to 120 characters).")
+        if not EMAIL_RE.fullmatch(email) or len(email) > 200:
             errors.append("Please provide a valid email address so I can reply.")
+        if len(phone) > 40:
+            errors.append("Please keep the phone number short (40 characters max).")
         if not message:
             errors.append("Please write a short message.")
+        elif len(message) > 5000:
+            errors.append("Please keep the message under 5,000 characters.")
 
         if errors:
             for e in errors:
@@ -111,8 +179,15 @@ def sitemap():
     slugs = [p.slug for p in models.Post.query.all()]
     urls = [
         f"{base}/",
+        f"{base}/about",
+        f"{base}/skills",
+        f"{base}/experience",
         f"{base}/projects",
-        *[f"{base}/projects/{p['id']}" for p in PROJECTS if p.get("case") or p.get("case_redirect")],
+        *[
+            f"{base}/projects/{p['id']}"
+            for p in PROJECTS
+            if p.get("case") or p.get("case_redirect")
+        ],
         f"{base}/blog",
         *[f"{base}/blog/{s}" for s in slugs],
         f"{base}/contact",
@@ -122,9 +197,7 @@ def sitemap():
         '<?xml version="1.0" encoding="UTF-8"?>'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(
-            f"<url><loc>{u}</loc>"
-            f"<changefreq>weekly</changefreq></url>"
-            for u in urls
+            f"<url><loc>{u}</loc><changefreq>weekly</changefreq></url>" for u in urls
         )
         + "</urlset>"
     )
