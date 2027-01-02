@@ -96,10 +96,7 @@ PROJECTS = [
                         "pyttsx3 speaks the reply locally; text mode shows it instead",
                     ),
                 ],
-                "note": (
-                    "All stages run on the local machine; the only network calls are "
-                    "opt-in utilities like web search."
-                ),
+                "note": ("All stages run on the local machine; the only network calls are opt-in utilities like web search."),
             },
             "implementation": [
                 "Command architecture — each capability is a module registered with the router; a misheard command falls back to the text-only path rather than dead-ending.",
@@ -325,10 +322,7 @@ PROJECTS = [
                         "Written audit recording which evidence each project met",
                     ),
                 ],
-                "note": (
-                    "'MVP verified' in the repo's release audit describes the recorded "
-                    "acceptance decision — not a claim of production hardening."
-                ),
+                "note": ("'MVP verified' in the repo's release audit describes the recorded acceptance decision — not a claim of production hardening."),
             },
             "implementation": [
                 "Testing strategy — 236 project tests across the eight codebases; CI must stay green on every push.",
@@ -489,6 +483,195 @@ PROJECTS = [
         "link_label_2": "Phase 2 e-portfolio",
         "live": None,
         "note": "Graded deliverables from the IIIT-Hyderabad post-graduate Data Science program; summaries above are from the learner's public e-portfolios (prithu-nagar and prithu-nagar2).",
+    },
+    # ---- Standalone portfolio repos (added 2026) ----
+    {
+        "id": "distributed-url-shortener",
+        "name": "Distributed URL Shortener",
+        "emoji": "🔗",
+        "tagline": "A FastAPI URL shortener with Redis caching, click analytics, and horizontal scaling.",
+        "one_line": "Shorten, redirect, track — with write-through Redis caching, atomic counters, and async batched analytics.",
+        "description": (
+            "A distributed URL-shortening platform built with FastAPI, PostgreSQL and Redis. "
+            "Shortens URLs with generated 7-char codes (collision retry on IntegrityError) plus "
+            "custom aliases, tracks clicks and analytics, caches the hot redirect path, and is "
+            "engineered for horizontal scaling."
+        ),
+        "features": [
+            "URL shortening with generated 7-char codes and optional custom aliases",
+            "Expiration — links can carry an expires_at and stop redirecting after",
+            "User auth (JWT) and API-key auth for programmatic access",
+            "Redis write-through caching of code to long_url with TTL",
+            "Atomic click counters and async batched analytics flush",
+            "PostgreSQL persistence with SQLAlchemy and Alembic migrations",
+        ],
+        "stack": ["Python", "FastAPI", "PostgreSQL", "Redis", "SQLAlchemy", "Docker"],
+        "repo": f"{GITHUB}/distributed-url-shortener",
+        "public": True,
+        "live": None,
+        "note": "Standalone systems demo — strongest differentiator for backend interviews.",
+    },
+    {
+        "id": "intelligent-document-assistant",
+        "name": "Intelligent Document Assistant",
+        "emoji": "📄",
+        "tagline": "A RAG document assistant with cited answers over uploaded files.",
+        "one_line": "Upload documents, chat with them, get cited answers via vector similarity search plus LLM generation.",
+        "description": (
+            "An AI-powered RAG document assistant enabling users to upload documents, chat "
+            "with them, and get cited answers with Retrieval-Augmented Generation. Combines "
+            "vector similarity search with LLM-powered generation for contextually relevant "
+            "answers with source citations."
+        ),
+        "features": [
+            "Document ingestion for diverse formats",
+            "Vector similarity search with pgvector",
+            "LLM-powered answers with source citations",
+            "Dockerized full-stack deployment",
+            "PostgreSQL + Redis backend",
+        ],
+        "stack": ["Python", "FastAPI", "PostgreSQL", "pgvector", "Redis", "Docker"],
+        "repo": f"{GITHUB}/intelligent-document-assistant",
+        "public": True,
+        "live": None,
+        "note": "AI/RAG portfolio piece — needs an LLM API key to run.",
+    },
+    {
+        "id": "llm-experimentation-lab",
+        "name": "LLM Experimentation Lab",
+        "emoji": "🧪",
+        "tagline": "A reproducible workspace for LLM engineering experiments.",
+        "one_line": "Prompt engineering, RAG, agents, evaluation and optimization in one lab.",
+        "description": (
+            "A practical repository for LLM engineering experiments — prompt engineering, "
+            "RAG, agents, evaluation, and optimization. Provider selection is driven by "
+            "environment variables (OpenAI, Anthropic, local Ollama)."
+        ),
+        "features": [
+            "Prompt engineering experiments",
+            "RAG and retrieval experiments",
+            "Agent and tool-use experiments",
+            "Evaluation and benchmarking",
+            "Cost and latency optimization notes",
+        ],
+        "stack": ["Python", "OpenAI", "Anthropic", "Ollama", "pytest"],
+        "repo": f"{GITHUB}/llm-experimentation-lab",
+        "public": True,
+        "live": None,
+        "note": "Learning lab — distinct from intelligent-document-assistant (product).",
+    },
+    {
+        "id": "realtime-chat-platform",
+        "name": "Real-Time Chat Platform",
+        "emoji": "💬",
+        "tagline": "A FastAPI chat platform with presence, typing and read receipts.",
+        "one_line": "1:1 and group messaging over WebSockets with presence, typing, read receipts and history.",
+        "description": (
+            "A FastAPI-based chat platform with WebSocket support for 1:1 and group "
+            "messaging, featuring presence indicators, typing notifications, read receipts, "
+            "and message history. Built with FastAPI, SQLAlchemy, PostgreSQL, Redis and Celery."
+        ),
+        "features": [
+            "WebSocket-based 1:1 and group messaging",
+            "Presence indicators, typing notifications, read receipts",
+            "Message history with SQLAlchemy and PostgreSQL",
+            "JWT authentication (python-jose)",
+            "Redis and Celery for background tasks",
+            "Single-worker constraint documented (in-memory ConnectionManager)",
+        ],
+        "stack": ["Python", "FastAPI", "WebSockets", "PostgreSQL", "Redis", "Celery"],
+        "repo": f"{GITHUB}/realtime-chat-platform",
+        "public": True,
+        "live": None,
+        "note": "Code-only demo — chatty-rooms covers live chat on Render.",
+    },
+    {
+        "id": "system-design-lab",
+        "name": "System Design Lab",
+        "emoji": "🏗️",
+        "tagline": "Case studies and runnable implementations of distributed-systems concepts.",
+        "one_line": "URL shortener, rate limiter, news feed — designed, implemented, and documented.",
+        "description": (
+            "A learning repository of system design case studies, runnable Python "
+            "implementations of core distributed-systems concepts, and interview "
+            "preparation notes."
+        ),
+        "features": [
+            "Case studies for common systems (URL shortener, rate limiter, news feed)",
+            "Runnable Python implementations of distributed-systems concepts",
+            "Interview preparation notes and trade-off discussions",
+        ],
+        "stack": ["Python", "System Design", "Distributed Systems"],
+        "repo": f"{GITHUB}/system-design-lab",
+        "public": True,
+        "live": None,
+        "note": "Design notes — pairs with distributed-url-shortener as the implementation.",
+    },
+    {
+        "id": "python-async-experiments",
+        "name": "Python Async Experiments",
+        "emoji": "⚡",
+        "tagline": "Hands-on Python concurrency: asyncio, threading, multiprocessing.",
+        "one_line": "Runnable minimal examples of Python's async programming ecosystem.",
+        "description": (
+            "A hands-on repository for learning and experimenting with Python concurrency "
+            "primitives: AsyncIO fundamentals, synchronization patterns, and practical "
+            "async examples."
+        ),
+        "features": [
+            "AsyncIO fundamentals and patterns",
+            "Synchronization primitives (locks, semaphores, queues)",
+            "Threading versus multiprocessing comparisons",
+            "Runnable minimal examples",
+        ],
+        "stack": ["Python", "asyncio", "threading", "multiprocessing"],
+        "repo": f"{GITHUB}/python-async-experiments",
+        "public": True,
+        "live": None,
+        "note": "Learning repo — concurrency fundamentals.",
+    },
+    {
+        "id": "python-design-patterns",
+        "name": "Python Design Patterns",
+        "emoji": "📐",
+        "tagline": "A catalog of Gang of Four design patterns in Python, each with tests.",
+        "one_line": "Creational, structural and behavioral patterns — runnable, tested.",
+        "description": ("A catalog of classic Gang of Four design patterns implemented in Python, each with a runnable example and a test."),
+        "features": [
+            "Creational, structural and behavioral patterns",
+            "Runnable example per pattern",
+            "pytest suite demonstrating each contract",
+            "No framework, no database — pure learning aid",
+        ],
+        "stack": ["Python", "OOP", "pytest"],
+        "repo": f"{GITHUB}/python-design-patterns",
+        "public": True,
+        "live": None,
+        "note": "Reference catalog — learning aid.",
+    },
+    {
+        "id": "advanced-sql-practice",
+        "name": "Advanced SQL Practice",
+        "emoji": "🗄️",
+        "tagline": "PostgreSQL from fundamentals to internals, with runnable queries.",
+        "one_line": "A single self-contained path from SELECT to query plans and internals.",
+        "description": (
+            "A PostgreSQL-focused SQL engineering repository covering fundamentals through "
+            "PostgreSQL internals. Shared schema, per-topic explanations, runnable queries, "
+            "expected output, performance notes, and interview questions."
+        ),
+        "features": [
+            "Fundamentals through PostgreSQL internals",
+            "Shared canonical schema",
+            "Runnable queries with expected output",
+            "Performance and optimization notes",
+            "Interview questions per topic",
+        ],
+        "stack": ["PostgreSQL", "SQL", "Python"],
+        "repo": f"{GITHUB}/advanced-sql-practice",
+        "public": True,
+        "live": None,
+        "note": "SQL engineering reference.",
     },
 ]
 

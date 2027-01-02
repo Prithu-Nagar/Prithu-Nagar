@@ -1,8 +1,10 @@
+
 """JSON API for the portfolio — the 'it's a real backend' part."""
 
 from flask import Blueprint, jsonify
 
 from .. import models
+from ..content import live_deployments
 from ..limiter import limiter
 from ..projects import PROJECTS, project_count
 
@@ -110,7 +112,7 @@ def stats():
         {
             "projects": project_count(),
             "posts": models.Post.query.count(),
-            "live_deployments": 1,
+            "live_deployments": live_deployments(),
             "stack": ["Flask", "SQLAlchemy", "SQLite"],
         }
     )

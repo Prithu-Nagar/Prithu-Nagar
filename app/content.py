@@ -204,3 +204,17 @@ ABOUT = [
         "system cannot do. If the repo doesn't prove it, I don't claim it."
     ),
 ]
+
+
+def live_deployments() -> int:
+    """Number of live deployments reported by the homepage + /api/stats.
+
+    Single source of truth so the homepage stats and the API never drift.
+    Override with the LIVE_DEPLOYMENTS env var.
+    """
+    import os
+
+    try:
+        return int(os.environ.get("LIVE_DEPLOYMENTS", "1"))
+    except ValueError:
+        return 1

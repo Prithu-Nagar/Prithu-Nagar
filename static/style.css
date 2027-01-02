@@ -445,3 +445,12 @@ code{font-family:var(--font-mono);font-size:.85em;background:var(--surface-2);pa
   .case-section{padding:18px 18px}
   .case-header .project-icon{width:52px;height:52px;font-size:1.6rem}
 }
+
+/* Honeypot: hidden from humans and assistive tech, visible to bots. */
+.hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}

@@ -46,7 +46,7 @@ def test_api_stats_shape(client):
     body = r.get_json()
     assert body["projects"] >= 1
     assert body["posts"] >= 1
-    assert body["live_deployments"] == 1
+    assert body["live_deployments"] >= 1
     assert "Flask" in body["stack"]
 
 

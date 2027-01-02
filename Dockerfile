@@ -9,7 +9,9 @@ RUN pip install --no-cache-dir -r requirements-dev.txt
 
 COPY app app
 COPY tests tests
-RUN pytest -q
+COPY templates templates
+COPY static static
+RUN FLASK_CONFIG=testing pytest -q
 
 # ------------------------------------------------------------------
 FROM python:3.12-slim

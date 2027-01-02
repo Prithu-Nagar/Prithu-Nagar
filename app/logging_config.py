@@ -10,7 +10,7 @@ import json
 import logging
 import time
 
-from flask import request
+from flask import g, request
 
 app_logger = logging.getLogger("portfolio")
 
@@ -30,17 +30,14 @@ def configure_logging(app) -> None:
 
     @app.before_request
     def _start_timer():
-        request_started = time.perf_counter()
-        request._t0 = request_started
+        g._t0 = time.perf_counter()
 
     @app.after_request
     def _log_request(resp):
         if request.path.startswith(_SKIP_LOG_PREFIXES):
             return resp
-        duration_ms = round(
-            (time.perf_counter() - getattr(request, "_t0", time.perf_counter())) * 1000,
-            2,
-        )
+        start = getattr(g, "_t0", time.perf_counter())
+        duration_ms = round((time.perf_counter() - start) * 1000, 2)
         payload = {
             "method": request.method,
             "path": request.path,

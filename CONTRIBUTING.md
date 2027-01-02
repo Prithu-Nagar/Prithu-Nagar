@@ -59,3 +59,9 @@ and the docs honest.
 
 By contributing, you agree that your contributions are licensed under the
 project's [MIT License](LICENSE).
+
+## Database files
+
+The `instance/` directory (and any `*.db` files) must never be committed.
+It is already covered by `.gitignore`; do not force-add it. A CI check
+(`git ls-files | grep '\.db$'`) enforces this.

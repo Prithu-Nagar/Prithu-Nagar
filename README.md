@@ -35,9 +35,9 @@ I build production-oriented backend services, AI-powered applications, and scala
 
 | Project | Description | Stack | Status |
 |---------|-------------|-------|--------|
-| [**AURA**](https://github.com/Prithu-Nagar/AURA) | Privacy-first local voice assistant — browser STT, whitelisted command router, SQLite memory, local TTS. No cloud, no telemetry. | Python, Web Speech API, pyttsx3, psutil, SQLite, pytest, Ruff, mypy | 🔒 Private · 143 tests |
-| [**Arcade Games**](https://github.com/Prithu-Nagar/Arcade_Games) | Flask browser arcade with solo play and live multiplayer rooms — server owns state, clients can't cheat. | Flask, gunicorn, pytest, Render | 🔒 Private · Live demo |
-| [**Backend Engineer Roadmap**](https://github.com/Prithu-Nagar/backend-engineer-roadmap) | 90-day public engineering lab: 8 scoped projects, 236 CI tests, system-design HLDs, release audit. | Flask, Django, FastAPI, SQL, Redis, GitHub Actions | ✅ Public |
+| [**AURA**](https://github.com/Prithu-Nagar/AURA-public) | Privacy-first local voice assistant — browser STT, whitelisted command router, SQLite memory, local TTS. No cloud, no telemetry. | Python, Web Speech API, pyttsx3, psutil, SQLite, pytest, Ruff, mypy | ✅ Public · 143 tests |
+| [**Arcade Games**](#) | Flask browser arcade with solo play and live multiplayer rooms — server owns state, clients can't cheat. | Flask, gunicorn, pytest, Render | 🔒 Private |
+| [**Backend Engineer Roadmap**](https://github.com/Prithu-Nagar/backend-engineer-roadmap) | 90-day public engineering lab: 12 scoped projects, 380 tests, system-design HLDs, release audit. | Flask, Django, FastAPI, SQL, Redis, GitHub Actions | ✅ Public |
 | [**Portfolio**](https://prithu-nagar.onrender.com/) | This portfolio — Flask + SQLAlchemy + SQLite, JSON API, blog, contact form, health endpoint, CSP headers. | Flask, SQLAlchemy, SQLite, gunicorn, Docker | ✅ Public · [Source](https://github.com/Prithu-Nagar/Prithu-Nagar) |
 
 ---
@@ -73,10 +73,10 @@ I build production-oriented backend services, AI-powered applications, and scala
 
 ## 📌 Suggested Pinned Repositories
 
-1. **backend-engineer-roadmap** — Public, 8 projects, 236 tests, CI matrix, release audit
+1. **backend-engineer-roadmap** — Public, 12 scoped projects, 380 tests, CI matrix, release audit
 2. **Prithu-Nagar** — Portfolio source, Flask + SQLAlchemy, JSON API, Docker, health checks
-3. **AURA** — Local-first voice assistant, 143 tests, security-first architecture (make public or sanitized fork)
-4. **Arcade_Games** — Authoritative multiplayer on plain Flask, live demo on Render
+3. **AURA-public** — Local-first voice assistant, 143 tests, security-first architecture (sanitized public fork)
+4. **system-design-lab** — System design case studies (URL shortener, rate limiter, distributed cache)
 
 ---
 
@@ -88,4 +88,4 @@ I build production-oriented backend services, AI-powered applications, and scala
 
 ## 💬 Profile Bio (160 chars)
 
-Python Backend Engineer building production APIs, RAG pipelines, and scalable systems. 8-project roadmap, 236 tests, CI-first. Open to backend + AI roles.
+Python Backend Engineer building production APIs, RAG pipelines, and scalable systems. 12 scoped projects, 380 tests, CI-first. Open to backend + AI roles.

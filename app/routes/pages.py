@@ -1,5 +1,6 @@
 """HTML page routes."""
 
+
 import re
 
 from flask import (
@@ -15,6 +16,7 @@ from flask import (
 )
 
 from .. import models
+from ..content import live_deployments
 from ..limiter import limiter
 from ..projects import PROJECTS, featured_projects, get_project, project_count
 
@@ -37,7 +39,7 @@ def index():
     stats = {
         "projects": project_count(),
         "posts": models.Post.query.count(),
-        "live_deployments": 1,
+        "live_deployments": live_deployments(),
     }
     return render_template(
         "index.html",
@@ -130,6 +132,12 @@ def contact():
         phone = request.form.get("phone", "").strip()
         message = request.form.get("enquiry", "").strip()
         is_project = "project" in request.form
+
+        # Honeypot: a real user never fills a hidden field; bots do. Reject
+        # with 400 so the bot learns nothing useful and the request is not
+        # persisted.
+        if request.form.get("website", "").strip():
+            return render_template("contact.html", active="contact", errors=[]), 400
 
         errors = []
         if not name or len(name) > 120:

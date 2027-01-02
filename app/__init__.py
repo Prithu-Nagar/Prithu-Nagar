@@ -4,6 +4,7 @@ import os
 from datetime import UTC, datetime
 
 from flask import Flask, jsonify, render_template, request
+from flask_migrate import Migrate  # type: ignore[import-untyped]
 from markupsafe import Markup, escape
 from sqlalchemy import text
 
@@ -51,9 +52,29 @@ def create_app(config_name: str | None = None) -> Flask:
     app.config.setdefault(
         "SECRET_KEY", os.environ.get("SECRET_KEY", "dev-change-me-in-production")
     )
+    # Fail fast in production if SECRET_KEY is missing or the dev default.
+    if (config_name or os.environ.get("FLASK_CONFIG", "development")) == "production":
+        sk = app.config.get("SECRET_KEY", "")
+        if not sk or sk == "dev-change-me-in-production":
+            raise RuntimeError("SECRET_KEY must be set in production")
+    # Fail fast in production: a missing or default SECRET_KEY makes every
+    # CSRF token and session cookie forgeable.
+    if (config_name or os.environ.get("FLASK_CONFIG", "development")) == "production":
+        sk = app.config.get("SECRET_KEY", "")
+        if not sk or sk == "dev-change-me-in-production":
+            raise RuntimeError("SECRET_KEY must be set in production")
 
     models.db.init_app(app)
     limiter.init_app(app)
+    Migrate(app, models.db)
+
+    # Render (and most PaaS hosts) terminate TLS at a proxy and forward
+    # the client address in X-Forwarded-For. Without ProxyFix every request
+    # looks like it comes from the proxy's IP, so rate limiting collapses
+    # into a single bucket and IP-based logging is wrong.
+    from werkzeug.middleware.proxy_fix import ProxyFix  # type: ignore[import-untyped]
+
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)  # type: ignore[assignment]
 
     # CSRF protection for the contact form. The TestingConfig disables
     # validation so the test client can post forms directly; the global
@@ -62,6 +83,7 @@ def create_app(config_name: str | None = None) -> Flask:
 
     CSRFProtect(app)
 
+    from .logging_config import configure_logging
     from .routes.api import api
     from .routes.pages import pages
 
@@ -125,6 +147,9 @@ def create_app(config_name: str | None = None) -> Flask:
         response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault(
+            "Strict-Transport-Security", "max-age=31536000; includeSubDomains"
+        )
+        response.headers.setdefault(
             "Referrer-Policy", "strict-origin-when-cross-origin"
         )
         return response
@@ -142,7 +167,15 @@ def create_app(config_name: str | None = None) -> Flask:
 
     with app.app_context():
         models.db.create_all()
-        models.seed_if_empty()
+        models.seed_missing_posts()
+
+    # Structured JSON request logging (Render captures stdout).
+    configure_logging(app)
+
+    # Friendly 500 page for unexpected errors.
+    @app.errorhandler(500)
+    def server_error(_e):
+        return render_template("500.html"), 500
 
     return app
 

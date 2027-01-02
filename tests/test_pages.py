@@ -5,6 +5,7 @@ CSRF off), which is what production behaviour minus the limiter is
 closest to.
 """
 
+from app import models
 from app.models import ContactMessage
 
 
@@ -148,3 +149,22 @@ def test_contact_validation_rejects_bad_input(client, app):
     with app.app_context():
         # Nothing should have been persisted by the invalid submission.
         assert ContactMessage.query.filter_by(email="not-an-email").first() is None
+
+
+def test_contact_honeypot_rejected_and_not_persisted(client, app):
+    """A filled honeypot must be rejected (400) and must not create a row."""
+    with app.app_context():
+        before = models.ContactMessage.query.count()
+    r = client.post(
+        "/contact",
+        data={
+            "name": "Bot",
+            "email": "bot@example.com",
+            "enquiry": "spam",
+            "website": "http://spam.example",
+        },
+    )
+    assert r.status_code == 400
+    with app.app_context():
+        after = models.ContactMessage.query.count()
+    assert after == before

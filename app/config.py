@@ -42,6 +42,7 @@ class TestingConfig(BaseConfig):
 
 class ProductionConfig(BaseConfig):
     DEBUG = False
+    SECRET_KEY = os.environ.get("SECRET_KEY", "")
 
 
 _CONFIGS = {
@@ -52,5 +53,5 @@ _CONFIGS = {
 
 
 def pick(name: str | None = None):
-    name = name or os.environ.get("FLASK_CONFIG", "development")
+    name = (name or os.environ.get("FLASK_CONFIG", "development") or "development")
     return _CONFIGS.get(name, _CONFIGS["development"])
